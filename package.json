@@ -47,7 +47,7 @@
 		"@carbon/charts": "1.27.27",
 		"@carbon/styles": "1.120.0",
 		"@tanstack/table-core": "9.3.1",
-		"@tanstack/virtual-core": "3.19.11"
+		"@tanstack/virtual-core": "3.19.13"
 	},
 	"devDependencies": {
 		"@carbon/icon-helpers": "^10.85.0",
@@ -55,7 +55,7 @@
 		"@ibm/plex-mono": "2.5.0",
 		"@ibm/plex-sans": "2.0.0",
 		"@types/node": "^26.6.11",
-		"@types/react": "^19.3.0",
+		"@types/react": "^19.3.3",
 		"esbuild": "0.28.2",
 		"frappe-types": "^16.7.2",
 		"oxfmt": "^0.80.0",
