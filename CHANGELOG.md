@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.5.0](https://github.com/Avunu/carbon_theme/compare/v16.4.0...v16.5.0) (2026-12-01)
+
+
+### Features
+
+* publish prebuilt assets and drop source maps from production builds ([#198](https://github.com/Avunu/carbon_theme/issues/198)) ([651d2fe](https://github.com/Avunu/carbon_theme/commit/651d2fe8aadbabb0199639aef60ce824f67f2d93))
+
 ## [16.4.0](https://github.com/Avunu/carbon_theme/compare/v16.3.2...v16.4.0) (2026-11-21)
 
 
