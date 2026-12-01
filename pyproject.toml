@@ -17,6 +17,13 @@ build-backend = "flit_core.buildapi"
 [tool.bench.frappe-dependencies]
 frappe = ">=16.0.0,<17.0.0"
 
+# pilot refuses an app whose `build` script declares no SPA. The AI chat is built by
+# that script as a lazy entry with chunks, not an SPA page, so it declares the output
+# directory and no index page. pilot publishes it with public/dist.
+[tool.bench.assets]
+build_dir = "."
+out_dir = "carbon_theme/public/dist/ai_chat"
+
 [tool.bench.dev-dependencies]
 
 # ---------------------------------------------------------------------------
@@ -107,6 +114,12 @@ frappe-node-modules = true
 
 [tool.frappe-nix.releases]
 bootstrap-sha = "3c33bb4b9f57d49bf200a3dc1ec54138c55faa82"
+
+# Prebuilt assets: `assets.yml` builds the bundles on the release branch and publishes
+# them, so benches (and the marketplace's get-app check) install the commit without
+# building it. A bench that builds from source needs the memory this build uses.
+[tool.frappe-nix.pilot-assets]
+enable = true
 
 [tool.frappe-nix.typescript]
 # the default, plus the standalone table demo (`yarn dev:table`)

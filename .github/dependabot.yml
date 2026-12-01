@@ -22,8 +22,12 @@ updates:
       - dependency-name: Avunu/frappe-nix
       - dependency-name: Avunu/frappe-nix/*
     groups:
+      # needs-review: builds release assets
+      pilot:
+        patterns: ["frappe/pilot*"]
       actions:
         patterns: ["*"]
+        exclude-patterns: ["frappe/pilot*"]
   - package-ecosystem: npm
     directory: /
     target-branch: develop
