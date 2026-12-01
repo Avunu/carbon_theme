@@ -174,7 +174,9 @@ const jsOptions: esbuild.BuildOptions = {
 	platform: "browser",
 	target: "es2022",
 	minify: !watch,
-	sourcemap: true,
+	// Maps are for the unminified --watch build. A production build ships none: they were most of
+	// the output, and they would publish the sources to every visitor.
+	sourcemap: watch,
 	outdir: outDir,
 	entryNames: "[name].[hash]",
 	chunkNames: "chunks/[name]-[hash]",

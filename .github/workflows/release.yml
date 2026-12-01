@@ -28,7 +28,7 @@ jobs:
       release-branch: "version-16"
       publish: ${{ vars.MARKETPLACE_PUBLISH == 'true' }}
       registry-fork: Avunu/marketplace
-      pilot-assets: false
+      pilot-assets: true
     secrets:
       REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
       FETCH_TOKEN: ${{ secrets.FRAPPE_NIX_FETCH_TOKEN }}
