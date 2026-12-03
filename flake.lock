@@ -59,11 +59,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794919186,
-        "narHash": "sha256-28wJt3wsO/UqPMKI3plQtQF4TkBFTbRgxF2Vkj22a6M=",
+        "lastModified": 1795629944,
+        "narHash": "sha256-MfUX+nSipdBfmftV263GW4VP0mcAGssHVw+/bjsFGhY=",
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "8efcb88c3fc5d110b0f1c499e01156cab23011d1",
+        "rev": "1670921a17418f3657b823a488d074821338e0fe",
         "type": "github"
       },
       "original": {
@@ -75,11 +75,11 @@
     "erpnext": {
       "flake": false,
       "locked": {
-        "lastModified": 1794491737,
-        "narHash": "sha256-4pfQy4OqwYugTCpgKntJeQMKLiBRs4cH73M3JaTpDOM=",
+        "lastModified": 1796221579,
+        "narHash": "sha256-97r3pd4jF7rhNaVJ9GLDTpJOjV1144WdHynLLxgnmyA=",
         "owner": "frappe",
         "repo": "erpnext",
-        "rev": "8e10a348daaa93853de8c36dc55ec789a440c219",
+        "rev": "76df2a3f07707d8741862b28f2dfa18078763580",
         "type": "github"
       },
       "original": {
@@ -179,11 +179,11 @@
     "frappe": {
       "flake": false,
       "locked": {
-        "lastModified": 1794313943,
-        "narHash": "sha256-pJn1C03ApOe+U/IHVUwt+pscoj1wz7wMCiGPhqaOtCU=",
+        "lastModified": 1796281421,
+        "narHash": "sha256-FMbMjvWzJNI5970WYXGutk1vmBj0sqXETzckdzdgT/E=",
         "owner": "frappe",
         "repo": "frappe",
-        "rev": "49789a1711d4dde2be9c6888efe35651465f4b64",
+        "rev": "5cd95b920cbf849abe4064a8f83b882d2f9f4ff2",
         "type": "github"
       },
       "original": {
@@ -210,11 +210,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796149143,
-        "narHash": "sha256-JAVQAYE6CXZFIb8rDNV9/uY94BxKuOKPOJN4cdNqtTc=",
+        "lastModified": 1796299258,
+        "narHash": "sha256-Z9J/LPkujVHG0NKULguOJwAfbmEzFk8hW1TI9uGgt/Y=",
         "owner": "Avunu",
         "repo": "frappe-nix",
-        "rev": "3b685709449f92f9fafc73bf3c8e1023209b532d",
+        "rev": "962b32340ae5db3a1d563607edf3a5131f207a3d",
         "type": "github"
       },
       "original": {
@@ -334,11 +334,11 @@
     "hrms": {
       "flake": false,
       "locked": {
-        "lastModified": 1794367080,
-        "narHash": "sha256-J4QMjBCnWE/i5oHBCYJY7rq4/ueSx58u5PhkN6EKzkE=",
+        "lastModified": 1796273057,
+        "narHash": "sha256-QBdcqykmRRs5bqVJo3wPRX1uOmEnvBARyT1IFGjVGDQ=",
         "owner": "frappe",
         "repo": "hrms",
-        "rev": "ba5371c5057ae90c3eb6041f28866fe3d749a4f0",
+        "rev": "81ab63c79fcbc8e0129dd24b9d25c75d9302bafd",
         "type": "github"
       },
       "original": {
@@ -534,11 +534,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1794890597,
-        "narHash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc=",
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "04906337b6d53e8bb0eaf0470ae9f070a4d4eb55",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
         "type": "github"
       },
       "original": {
@@ -551,11 +551,11 @@
     "pilot": {
       "flake": false,
       "locked": {
-        "lastModified": 1795037598,
-        "narHash": "sha256-vDnCFH1qGXnG24zf0/6sUb9d77K+glVO0woTG6mdzIU=",
+        "lastModified": 1795602020,
+        "narHash": "sha256-giJvT928gnUilgGy0r93oI3Cbu3mCF97PtoXBVj3d/0=",
         "owner": "frappe",
         "repo": "pilot",
-        "rev": "b20ef4362bd23833015b8e141b00ae518e3fcbce",
+        "rev": "5cb9aca99e3228a5d30b200310f8517d07159fae",
         "type": "github"
       },
       "original": {
@@ -643,15 +643,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795445519,
-        "narHash": "sha256-DQSrqIDJQlTqv70ucBnW1ubNmFVU4oeMbiycl+bFvPw=",
+        "lastModified": 1796243891,
+        "narHash": "sha256-w0yuV6SL8/UIITakW6GdzMThMIUucivRv9pWC4arZf4=",
         "owner": "Avunu",
         "repo": "python-devops-nix",
-        "rev": "19c28d07fc29d5d9495893eea65251ebad0baba1",
+        "rev": "48526492da9f629e286a1119100734cfe40c4fed",
         "type": "github"
       },
       "original": {
         "owner": "Avunu",
+        "ref": "release",
         "repo": "python-devops-nix",
         "type": "github"
       }
@@ -694,11 +695,11 @@
     "standards-profile": {
       "flake": false,
       "locked": {
-        "lastModified": 1794997119,
-        "narHash": "sha256-vTKoRJWekzJFnZFBNVF3Zf+Z7NKMtVNTiNTxQ6iK1ew=",
+        "lastModified": 1796270027,
+        "narHash": "sha256-uobgaghT1bKMfSd2VnJ1x4w/1JpLfh6quTnQy91O/Yw=",
         "owner": "Avunu",
         "repo": "frappe-standards-profile",
-        "rev": "65d18d2590d6efb4163a37bff0de30523bcd90fe",
+        "rev": "b3303b53b1a0f29e3943f32bf320b59ad75913dc",
         "type": "github"
       },
       "original": {

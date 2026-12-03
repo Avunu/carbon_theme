@@ -164,15 +164,27 @@ body[data-route^="Form"] .layout-side-section:has(.attachment-preview:not(.hidde
 // set anywhere gets the full Cloud-Pak-style one-card-per-section look, and
 // existing DocTypes that already use `hide_border` purely to avoid a
 // visually busy stack of layout-only sections keep exactly that effect here.
+//
+// Carbon tiles are separated by LAYER, not by outline: a `$layer-01` surface on
+// the `$background` canvas, no border (Tile / Layer docs). A hairline around a
+// white card that already contrasts with the gray canvas was a box inside a
+// box, so the card is borderless and the canvas does the separating. A form
+// with no tabs has no `.form-tab-content`, so its `.form-page` gets
+// the same canvas — before, its cards sat on white, edge to edge, and only the
+// hairline told them apart.
+.form-layout > .form-page:not(:has(> .form-tab-content)) {
+	background: var(--bg-color);
+	padding: var(--padding-md);
+}
+
 .form-section.card-section {
 	background: var(--card-bg);
-	border: 1px solid var(--carbon-border-subtle);
+	border: 0;
 	border-radius: 0;
 	margin-bottom: var(--padding-md);
 	padding-bottom: var(--padding-sm);
 
 	&.hide-border {
-		border-bottom: none;
 		margin-bottom: 0;
 	}
 }
@@ -189,7 +201,6 @@ body[data-route^="Form"] .layout-side-section:has(.attachment-preview:not(.hidde
 .form-section.card-section.hide-border
 	+ .form-section.card-section.empty-section
 	+ .form-section.card-section {
-	border-top: none;
 	margin-top: 0;
 }
 

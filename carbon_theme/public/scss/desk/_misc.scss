@@ -240,3 +240,27 @@ a.tree-link:focus-visible,
 	outline-offset: -2px;
 	border-color: transparent !important;
 }
+
+// Form Builder host section. FormBuilder.vue ships `margin: -15px -20px -5px`
+// to bleed out of frappe's padded section card; here the builder is hosted in a
+// `.form-section.card-section` (a white bordered card with its own 15px
+// padding) INSIDE `.form-tab-content`'s 15px canvas padding, so the negative
+// margins pulled the builder out of alignment with the card/canvas layers (its
+// own surfaces ended up offset and overlapping the host card's border). The
+// builder is a full-bleed editor with its own surfaces, not a field group, so
+// it drops the host card and the margins, and the canvas padding is the gutter.
+.form-section.card-section:has(.form-builder-container) {
+	background: transparent;
+	border: 0;
+	margin: 0;
+	padding: 0;
+
+	.section-body,
+	.form-column {
+		padding: 0;
+	}
+}
+
+.form-builder-container {
+	margin: 0 !important; // beat the component's scoped (0,2,0) rule
+}

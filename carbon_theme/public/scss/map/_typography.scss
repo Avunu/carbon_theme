@@ -21,9 +21,10 @@
 	// 28 / 32 / 42 / 54. Collapsing is unavoidable at 8-onto-18. A step that falls
 	// midway between two Carbon sizes snaps DOWN, keeping it in the productive
 	// range rather than promoting it to a display size: 18 -> 16, 24 -> 20. The
-	// one exception is 48, which keeps the 54 it already had under its old name
-	// (`--text-9xl` before frappe v16.50 inserted 15px and 17px and shifted every
-	// larger name up one), so no heading changed size by being renumbered.
+	// one exception is 48, which keeps the 54 it already had under its old name.
+	// The steps above 7xl (8xl..12xl, 40-56px) are gone from frappe's ramp, so
+	// nothing is pinned for them — `audit:drift` fails on a pin frappe no longer
+	// declares.
 	// Unchanged by the snap and so not repeated: xs 12, base 14, lg 16, 3xl 20,
 	// 6xl 28, 7xl 32.
 	--text-tiny: 12px; // label-01 / caption-01 / helper-text-01 (was 11)
@@ -33,11 +34,6 @@
 	--text-2xl: 16px; // heading-02 (was 18)
 	--text-4xl: 20px; // heading-03 (was 24)
 	--text-5xl: 28px; // heading-04 (was 26)
-	--text-8xl: 42px; // heading-06 (was 40)
-	--text-9xl: 42px; // heading-06 (was 44)
-	--text-10xl: 54px; // heading-07 (was 48)
-	--text-11xl: 54px; // heading-07 (was 52)
-	--text-12xl: 54px; // heading-07 (was 56)
 
 	// The paragraph sizes (`--text-p-*`) repeat the 13px and 17px steps, so they
 	// follow the same snap rather than keep a size Carbon does not have.

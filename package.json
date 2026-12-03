@@ -45,24 +45,24 @@
 	"dependencies": {
 		"@carbon/ai-chat-components": "1.15.0",
 		"@carbon/charts": "1.27.27",
-		"@carbon/styles": "1.120.0",
+		"@carbon/styles": "1.121.0",
 		"@tanstack/table-core": "9.3.1",
-		"@tanstack/virtual-core": "3.19.13"
+		"@tanstack/virtual-core": "3.19.17"
 	},
 	"devDependencies": {
-		"@carbon/icon-helpers": "^10.85.0",
-		"@carbon/icons": "11.92.0",
+		"@carbon/icon-helpers": "^10.86.0",
+		"@carbon/icons": "11.93.0",
 		"@ibm/plex-mono": "2.5.0",
 		"@ibm/plex-sans": "2.0.0",
 		"@types/node": "^26.6.11",
 		"@types/react": "^19.3.3",
 		"esbuild": "0.28.2",
-		"frappe-types": "^16.7.2",
-		"oxfmt": "^0.80.0",
-		"oxlint": "^1.95.0",
+		"frappe-types": "^16.8.0",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
 		"sass": "1.108.2",
-		"stylelint": "^17.16.0",
-		"stylelint-config-standard-scss": "^17.0.0",
+		"stylelint": "^18.2.0",
+		"stylelint-config-standard-scss": "^18.0.0",
 		"typescript": "^7.0.2"
 	},
 	"engines": {

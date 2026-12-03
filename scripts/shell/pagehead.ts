@@ -690,7 +690,7 @@ try {
 		const toggles = await page.eval<{ page: string; header: number; shell: boolean }>(`(() => {
 			const t = $('.page-container:visible .page-title .sidebar-toggle-btn')[0];
 			const hs = [...document.querySelectorAll('.cf-shell-header .cds--header__menu-toggle')].filter(b => b.offsetParent !== null);
-			return { page: getComputedStyle(t).display, header: hs.length, shell: document.body.classList.contains('cf-has-shell') };
+			return { page: t ? getComputedStyle(t).display : "none", header: hs.length, shell: document.body.classList.contains('cf-has-shell') };
 		})()`);
 		ok(
 			`at ${width}px the page head's hamburger is hidden and the shell's is the one control`,
@@ -705,7 +705,7 @@ try {
 	});
 	await sleep(1500);
 	const phone = await page.eval<{ page: string; shell: boolean }>(`(() => ({
-		page: getComputedStyle($('.page-container:visible .page-title .sidebar-toggle-btn')[0]).display,
+		page: (el => el ? getComputedStyle(el).display : 'none')($('.page-container:visible .page-title .sidebar-toggle-btn')[0]),
 		shell: document.body.classList.contains('cf-has-shell'),
 	}))()`);
 	ok(

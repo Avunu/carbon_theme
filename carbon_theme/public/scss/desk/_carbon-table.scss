@@ -437,6 +437,13 @@
 		padding: 0;
 	}
 
+	// Child-table (Grid) cell inset: 8px, not Carbon's 16px. An editable row
+	// swaps the static text for a bare control (`.field-area` > input, padding-
+	// inline 8px, no wrapper inset), so any larger resting inset made the text
+	// jump left on select — and 32px of dead gutter per column truncated
+	// data-heavy grids. Resting and editing text now start at the same x.
+	--cf-grid-cell-inset: var(--cds-spacing-03, 0.5rem);
+
 	// The GridRow cell, now a block child of the <td>. It carries the Carbon
 	// inset and fills the cell in both axes so the click target is the cell.
 	.grid-static-col,
@@ -450,7 +457,7 @@
 		block-size: 100%;
 		min-block-size: var(--cf-row-height, 40px);
 		max-block-size: none;
-		padding: 0 var(--cds-spacing-05, 1rem) !important;
+		padding: 0 var(--cf-grid-cell-inset) !important;
 		background-color: transparent;
 		border: 0;
 	}
@@ -531,6 +538,16 @@
 	.static-area,
 	.field-area {
 		inline-size: 100%;
+	}
+
+	// frappe pads a Check column's static area 4px from the top
+	// (common/grid.scss:454, `.grid-static-col[data-fieldtype="Check"]
+	// .static-area`) to seat the checkbox, with a matching negative bottom
+	// margin, and the header cell carries the same data-fieldtype, so its LABEL
+	// sat 2px lower than every other heading once centred.
+	.grid-heading-row .grid-static-col[data-fieldtype] .static-area {
+		padding-top: 0;
+		margin-block-end: 0;
 	}
 
 	// frappe wraps an editable Currency input in a flex box

@@ -136,9 +136,6 @@ export const SELECTORS: readonly SelectorEntry[] = [
 	// the user chip at the foot of the panel, hidden for the same reason
 	["dropdown-navbar-user", "frappe/public/js/frappe/ui/sidebar/sidebar.html"],
 	["sidebar-items", "frappe/public/js/frappe/ui/sidebar/sidebar.html"],
-	// frappe's hamburger lives in the page head now, not in the sidebar template;
-	// the header hides it so there is one
-	["sidebar-toggle-btn", "frappe/public/js/frappe/ui/page.html"],
 	// the bell cell keeps this class because it is the notifications panel's
 	// `trigger_selector` (PATCH_TARGETS below)
 	["sidebar-notification", "frappe/public/js/frappe/ui/sidebar/sidebar.js"],
@@ -569,7 +566,7 @@ export const PATCH_TARGETS: readonly PatchTarget[] = [
 	[
 		"desk/list.scss: `.list-row-container:first-child` is sticky (the engine's first body row must un-stick it)",
 		"frappe/public/scss/desk/list.scss",
-		/\.list-row-container \{[\s\S]{0,200}?&:first-child \{\s*padding: 0;\s*position: sticky;/,
+		/\.list-row-container \{[\s\S]{0,400}?&:first-child \{\s*padding: 0;\s*position: sticky;/,
 	],
 	[
 		"the paging row holds a TabButtons page-size switch (desk/_list.scss sizes its pills)",
@@ -741,7 +738,7 @@ export const PATCH_TARGETS: readonly PatchTarget[] = [
 	[
 		"create_user_menu binds the menu to `parent` and marks `button` while it is open",
 		"frappe/public/js/frappe/ui/sidebar/sidebar.js",
-		/trigger: \$container,\s*side,\s*align,[\s\S]{0,3500}?on_open: \(\) => \$btn\.addClass\("user-menu-active"\)/,
+		/trigger: (?:\$container|parent),\s*side,\s*align,[\s\S]{0,3500}?on_open: \(\) => \$btn\.addClass\("user-menu-active"\)/,
 	],
 	[
 		"Sidebar.setup_notifications builds frappe.ui.Notifications only when the desk setting is on (the bell's visibility reads sidebar.notifications)",
@@ -892,12 +889,12 @@ export const PATCH_TARGETS: readonly PatchTarget[] = [
 	// (js/anatomy/shell/desktop.ts: one list, whichever the site renders)
 	[
 		"Apps screen: only apps with on_apps_screen get a tile",
-		"frappe/desk/page/desktop/desktop.js",
+		"frappe/public/js/frappe/utils/utils.js",
 		/\.filter\(\(app\) => app\.on_apps_screen\)/,
 	],
 	[
 		"Apps screen: tiles sort by sequence_id (default 100), ties in installed-apps order",
-		"frappe/desk/page/desktop/desktop.js",
+		"frappe/public/js/frappe/utils/utils.js",
 		/\(a\.sequence_id \?\? 100\) - \(b\.sequence_id \?\? 100\)/,
 	],
 	[
@@ -928,7 +925,7 @@ export const PATCH_TARGETS: readonly PatchTarget[] = [
 	[
 		"Desktop Icons grid: a Workspace Sidebar icon opens its shell's module_landing_route; an External link is absolute",
 		"frappe/public/js/desktop_icons.bundle.js",
-		/function get_route\(desktop_icon\)\s*\{[\s\S]{0,300}?link_type == "External"[\s\S]{0,300}?link_type == "Workspace Sidebar"[\s\S]{0,300}?module_landing_route\(sidebar\.name\)/,
+		/function get_route\(desktop_icon\)\s*\{[\s\S]{0,300}?link_type == "External"[\s\S]{0,300}?link_type == "Workspace Sidebar"[\s\S]{0,700}?module_landing_route\(sidebar\.name\)/,
 	],
 	[
 		"frappe.utils.sidebar_for_module: the shell is its module's own key, else the one whose `module` it is (the switcher resolves icons with it)",
