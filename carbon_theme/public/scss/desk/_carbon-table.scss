@@ -540,6 +540,16 @@
 		inline-size: 100%;
 	}
 
+	// frappe pads a Check column's static area 4px from the top
+	// (common/grid.scss:454, `.grid-static-col[data-fieldtype="Check"]
+	// .static-area`) to seat the checkbox, with a matching negative bottom
+	// margin, and the header cell carries the same data-fieldtype, so its LABEL
+	// sat 2px lower than every other heading once centred.
+	.grid-heading-row .grid-static-col[data-fieldtype] .static-area {
+		padding-top: 0;
+		margin-block-end: 0;
+	}
+
 	// frappe wraps an editable Currency input in a flex box
 	// (`.grid-currency-input`, grid_row.js), and a flex item's automatic minimum
 	// is its intrinsic width: the input's 20-character `size`, about 190px. In
