@@ -718,7 +718,23 @@ export default class CarbonTable<TData extends RowData = CarbonTableData>
 			initialState: this.initialState(),
 		};
 		if (o.getRowId) opts.getRowId = o.getRowId;
-		if (o.getSubRows) opts.getSubRows = o.getSubRows;
+		if (o.getSubRows) {
+			opts.getSubRows = o.getSubRows;
+			// frappe-datatable filtered a tree report row by row, so a match showed
+			// whatever it's ancestors were. TanStack defaults to root-down, which drops
+			// every child of a parent that doesn't itself match (e.g. an item under
+			// its Item Group row). Filter leaf-up so a match keeps its ancestors.
+			opts.filterFromLeafRows = true;
+			// ...and frappe's filter un-hid matches inside collapsed nodes. While a
+			// filter is active, treat every surviving row as expanded so the matches
+			// are visible; with no filter, fall back to the expanded state.
+			opts.getIsRowExpanded = (row) => {
+				const s = row.table.store.state;
+				if (s.columnFilters?.length || (s.globalFilter != null && s.globalFilter !== "")) return true;
+				const expanded = s.expanded;
+				return expanded === true || !!(expanded && expanded[row.id]);
+			};
+		}
 
 		return constructTable(opts);
 	}
