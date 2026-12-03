@@ -1,8 +1,8 @@
 # App-specific Nix: a flake-parts module imported by flake.nix when present.
-{ ... }:
+_:
 {
   perSystem =
-    { ... }:
+    _:
     {
       # Conventional-commit enforcement lives in .pre-commit-config.yaml (`committed`, a
       # commit-msg hook), but a hook only runs once `prek install` has put it in .git/hooks
