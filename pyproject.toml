@@ -151,7 +151,5 @@ overrides = [
 		"carbon_theme/public/js/ai_chat/entry.ts",
 	], rules = { "import/no-unassigned-import" = "off" } },
 	# the standalone table demo runs in a browser page and logs to it
-	{ files = [
-		"dev/**",
-	], rules = { "no-console" = "off", "no-await-in-loop" = "off" } },
+	{ files = ["dev/**"], rules = { "no-console" = "off", "no-await-in-loop" = "off" } },
 ]
