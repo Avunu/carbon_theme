@@ -931,7 +931,6 @@ dependencies = [
     { name = "httpx" },
     { name = "ipython" },
     { name = "jinja2" },
-    { name = "json-repair" },
     { name = "ldap3" },
     { name = "litellm" },
     { name = "markdown2" },
@@ -1070,7 +1069,6 @@ requires-dist = [
     { name = "hypothesis", marker = "extra == 'test'", specifier = "~=6.77.0" },
     { name = "ipython", specifier = "~=8.37.0" },
     { name = "jinja2", specifier = "~=3.1.6" },
-    { name = "json-repair", specifier = "~=0.59" },
     { name = "ldap3", specifier = "~=2.9.1" },
     { name = "litellm", specifier = "==1.103.2" },
     { name = "markdown2", specifier = "~=2.5.4" },
@@ -1124,7 +1122,7 @@ requires-dist = [
     { name = "semantic-version", specifier = "~=2.10.0" },
     { name = "sentry-sdk", specifier = "~=1.45.1" },
     { name = "sql-metadata", specifier = "~=3.0.1" },
-    { name = "sqlglot", specifier = "~=30.16.0" },
+    { name = "sqlglot", specifier = "~=30.22.0" },
     { name = "sqlite-vec", specifier = "~=0.1.9" },
     { name = "sqlparse", specifier = "~=0.6.0" },
     { name = "tenacity", specifier = "~=9.1.2" },
@@ -1229,7 +1227,7 @@ provides-extras = ["dev"]
 [[package]]
 name = "frappe-runtime"
 version = "0.1.0"
-source = { git = "https://github.com/Avunu/frappe-nix?subdirectory=runtime#962b32340ae5db3a1d563607edf3a5131f207a3d" }
+source = { git = "https://github.com/Avunu/frappe-nix?subdirectory=runtime#77e4af4e500962cdec516ace46a392f71fbd960f" }
 dependencies = [
     { name = "a2wsgi" },
     { name = "httpx" },
@@ -1808,15 +1806,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d3/59/322338183ecda247fb5d1763a6cbe46eff7222eaeebafd9fa65d4bf5cb11/jmespath-1.1.0.tar.gz", hash = "sha256:472c87d80f36026ae83c6ddd0f1d05d4e510134ed462851fd5f754c8c3cbb88d", size = 27377, upload-time = "2026-01-22T16:35:26.279Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/14/2f/967ba146e6d58cf6a652da73885f52fc68001525b4197effc174321d70b4/jmespath-1.1.0-py3-none-any.whl", hash = "sha256:a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64", size = 20419, upload-time = "2026-01-22T16:35:24.919Z" },
-]
-
-[[package]]
-name = "json-repair"
-version = "0.64.10"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a1/9c/1128b9589faeeafe8781d681b41e48cd50bec29f55be83f6ac735aa98db7/json_repair-0.64.10.tar.gz", hash = "sha256:5ecac863042edc067673a6d94f900c8f52840346107068e5f03422c84ce1666d", size = 57551, upload-time = "2026-12-01T04:36:53.051Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/6e/11/8cc9e39ff1c5766904ae793a054690831bab32ca314bc0da6fd325e92893/json_repair-0.64.10-py3-none-any.whl", hash = "sha256:4e2bc466cae5f6846b539d6c582f1346a6328f0a4894a7a05942a56bde10a4ea", size = 55822, upload-time = "2026-12-01T04:36:51.675Z" },
 ]
 
 [[package]]
@@ -3565,11 +3554,11 @@ wheels = [
 
 [[package]]
 name = "sqlglot"
-version = "30.16.0"
+version = "30.22.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b5/42/97ae59ab9479f345f97db948792b41bdaf51c38589f994ab97014ffae2b9/sqlglot-30.16.0.tar.gz", hash = "sha256:26abd1ef583fbecde24931eb56a5df4a086ba50ba0b36738233da9da16ffea13", size = 5984853, upload-time = "2026-08-10T15:43:47.176Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/94/e0/db58fbf2527426758dc1e862ce538736978e100e4e78fc9657e9661826ee/sqlglot-30.22.0.tar.gz", hash = "sha256:ec4b83ca8236ea8867f574a382dc15ce35b071c977fecfcc66482d9a3f500661", size = 6088770, upload-time = "2026-10-09T16:09:01.04Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c8/bc/c92985806306174ae08ca84576a62659e8a406d7f670d2b2bc1a96340f87/sqlglot-30.16.0-py3-none-any.whl", hash = "sha256:f14f119e87bb1397316ab2b3c1f12dddd3b098921185dc69935952111be91788", size = 737757, upload-time = "2026-08-10T15:43:45.331Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/4c/b8474b02b572d9c7a2903e364335d566d52b6128b834b92a7cdfe5597823/sqlglot-30.22.0-py3-none-any.whl", hash = "sha256:90aa461490fcd95d14ec3842a97506ae20f6d3e9313307ad31be793d479cca65", size = 777816, upload-time = "2026-10-09T16:08:59.07Z" },
 ]
 
 [[package]]
