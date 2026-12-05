@@ -1,5 +1,16 @@
 # Changelog
 
+## [16.5.1](https://github.com/Avunu/carbon_theme/compare/v16.5.0...v16.5.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **datatable:** make frappe datatable searchable ([#203](https://github.com/Avunu/carbon_theme/issues/203)) ([eee01c7](https://github.com/Avunu/carbon_theme/commit/eee01c7cdd81b3c3c0316f64b1f6c80772d2daa2))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([f2c44e7](https://github.com/Avunu/carbon_theme/commit/f2c44e79439c29334722a9bef56a8515f4bf98c4))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.4.1 to 0.4.2 in the actions group ([#202](https://github.com/Avunu/carbon_theme/issues/202)) ([f2c44e7](https://github.com/Avunu/carbon_theme/commit/f2c44e79439c29334722a9bef56a8515f4bf98c4))
+* **deps:** pin frappe-nix v2.10.1 for the flow harness UI build ([#200](https://github.com/Avunu/carbon_theme/issues/200)) ([d93ea3f](https://github.com/Avunu/carbon_theme/commit/d93ea3f8517a53705cbc22c8802f5c28bf283dc3))
+* **forms:** fix form builder layering, grid cell inset and section tiles ([#205](https://github.com/Avunu/carbon_theme/issues/205)) ([4052d5e](https://github.com/Avunu/carbon_theme/commit/4052d5eaae0c5fc6c90ea9409bead97500ef70c6))
+
 ## [16.5.0](https://github.com/Avunu/carbon_theme/compare/v16.4.0...v16.5.0) (2026-12-01)
 
 
