@@ -78,6 +78,10 @@ The `assistant` suite (`CF_SITE_URL=http://127.0.0.1:8889 pnpm run test:shell as
 
 `@carbon/ai-chat-components` (like `@carbon/styles`, `@carbon/icons` and `@carbon/web-components`) has an `ibmtelemetry` postinstall that reports which of its elements and attributes a project uses. Per `@ibm/telemetry-js`, it collects only in CI and container environments, never on a local machine, and `IBM_TELEMETRY_DISABLED=true` turns it off. Set it for any `pnpm add` or `pnpm install` in a CI job or container you do not want counted; the nix build installs with `--ignore-scripts`, so it never runs there.
 
+pnpm 10 runs a dependency's install script only when the package is listed in `pnpm.onlyBuiltDependencies` in `package.json`. That list holds every package yarn 1 ran a script for: the `ibmtelemetry` step of the `@carbon/*` and `@ibm/plex*` packages, plus `esbuild` and `@parcel/watcher`. A new package with an install script shows up as `Ignored build scripts` in the install output; review it, then add it to the list.
+
+The bundle is not byte-identical to one built under yarn 1 from the same sources. pnpm keeps one on-disk copy of each `name@version` and yarn 1 kept one per parent, so esbuild bundles a few shared modules once instead of twice and groups a few chunks differently. The code and the versions are the same.
+
 `scripts/dev-compile.ts` replicates frappe's exact sass pipeline (legacy API, `includePaths` = app roots + node\_modules, `~` importer), so bundles can be smoke-tested without a bench. The shell exports `FRAPPE_PATH`; set it yourself outside one.
 
 ## CI
@@ -97,6 +101,8 @@ Dependencies are on autopilot: dependabot covers npm, `tools/uv.lock`, the pre-c
 ## Upgrading Carbon
 
 Bump the exact-pinned `@carbon/*` versions, then `pnpm install && pnpm run codegen && pnpm run audit:drift && pnpm run compile`, review the diff, and do a visual pass in both themes.
+
+`pnpm.overrides` in `package.json` pins 25 dependency edges, written `parent@version>dependency`, to the versions yarn 1 locked. Without them pnpm reuses one newer copy of `@carbon/styles`, `@carbon/icons`, `@csstools/*`, `picomatch`, `postcss-selector-parser` and `source-map-js` for every range that matches it, so the installed set would differ from the one this app shipped under yarn. `.npmrc` sets `auto-install-peers=false` for the same reason: yarn never installed `react`, which `@carbon/ai-chat-components` only peer-depends on. A pin holds an edge at the version yarn picked, so a Carbon bump that moves that edge needs its pin updated or removed.
 
 ## Releasing
 
