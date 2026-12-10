@@ -2,7 +2,7 @@
 /**
  * Build the lazy AI chat bundle: public/dist/ai_chat/.
  *
- *   node scripts/build-ai-chat.ts            one production build (what `yarn build` runs)
+ *   node scripts/build-ai-chat.ts            one production build (what `pnpm run build` runs)
  *   node scripts/build-ai-chat.ts --watch    rebuild on change, unminified (bench watch does not run this)
  *   node scripts/build-ai-chat.ts --check    build in memory, assert the budget; writes nothing
  *
@@ -384,7 +384,7 @@ function findDistProblems(js: JsBuild, css: CssBuild): string[] {
 	// mtime, not hash: --watch builds unminified, so a hash comparison would call every
 	// development build stale.
 	const builtAt = fs.statSync(manifestPath).mtimeMs;
-	const newer = [...js.sources, ...css.sources, path.join(appRoot, "yarn.lock")].filter((file) => {
+	const newer = [...js.sources, ...css.sources, path.join(appRoot, "pnpm-lock.yaml")].filter((file) => {
 		try {
 			return fs.statSync(file).mtimeMs > builtAt;
 		} catch {
@@ -393,7 +393,7 @@ function findDistProblems(js: JsBuild, css: CssBuild): string[] {
 	});
 	if (newer.length) {
 		problems.push(
-			`dist/ai_chat is older than its sources (e.g. ${path.relative(appRoot, newer[0] ?? "")}) - run \`yarn build:chat\``,
+			`dist/ai_chat is older than its sources (e.g. ${path.relative(appRoot, newer[0] ?? "")}) - run \`pnpm run build:chat\``,
 		);
 	}
 	return problems;

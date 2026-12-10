@@ -58,19 +58,19 @@ repos:
       - id: oxfmt
         name: oxfmt
         language: system
-        entry: yarn -s oxfmt
+        entry: pnpm exec oxfmt
         pass_filenames: false
         always_run: true
       - id: oxlint
         name: oxlint
         language: system
-        entry: yarn -s oxlint
+        entry: pnpm exec oxlint
         pass_filenames: false
         types_or: [javascript, jsx, ts, tsx, vue]
       - id: stylelint
         name: stylelint
         language: system
-        entry: yarn -s stylelint "carbon_theme/public/**/*.scss"
+        entry: pnpm exec stylelint "carbon_theme/public/**/*.scss"
         pass_filenames: false
         types: [scss]
       - id: zizmor
@@ -165,13 +165,13 @@ repos:
       - id: typecheck
         name: tsc --build
         language: system
-        entry: yarn -s typecheck
+        entry: pnpm run -s typecheck
         pass_filenames: false
         types_or: [ts, javascript, json]
       - id: unit-tests
         name: node --test
         language: system
-        entry: yarn -s test:unit
+        entry: pnpm run -s test:unit
         pass_filenames: false
         files: ^(carbon_theme/public/js/|scripts/|test/unit/|flake\.lock$)
       - id: commit-subject

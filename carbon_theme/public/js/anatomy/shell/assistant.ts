@@ -179,7 +179,7 @@ function ensureStylesheet(href: string): Promise<void> {
 
 async function fetchChatModule(): Promise<ChatModule> {
 	const response = await fetch(MANIFEST_URL, { cache: "no-cache", credentials: "same-origin" });
-	// 404 means `yarn build:chat` never ran for this checkout
+	// 404 means `pnpm run build:chat` never ran for this checkout
 	if (!response.ok) throw new Error(`carbon_theme: ${MANIFEST_URL} answered ${response.status}`);
 	const data: unknown = await response.json();
 	const manifest = parseManifest(data);

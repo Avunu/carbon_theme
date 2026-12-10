@@ -39,8 +39,8 @@
 		"test:unit": "node --test --experimental-test-coverage --test-coverage-include='carbon_theme/public/js/**' --test-coverage-lines=50 'test/unit/**/*.test.ts'",
 		"test:tables": "node scripts/test-tables.ts",
 		"test:shell": "node scripts/test-shell.ts",
-		"check": "yarn -s format:check && yarn -s lint && yarn -s lint:css && yarn -s typecheck && yarn -s test:unit",
-		"upgrade": "npx npm-check-updates -u && yarn install && yarn build"
+		"check": "pnpm run -s format:check && pnpm run -s lint && pnpm run -s lint:css && pnpm run -s typecheck && pnpm run -s test:unit",
+		"upgrade": "npx npm-check-updates -u && pnpm install && pnpm run build"
 	},
 	"dependencies": {
 		"@carbon/ai-chat-components": "1.15.0",
@@ -68,7 +68,7 @@
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "yarn@1.22.22",
+	"packageManager": "pnpm@10.34.9",
 	"frappe": {
 		"major": "16",
 		"branch": "version-16"

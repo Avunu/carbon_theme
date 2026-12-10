@@ -11,7 +11,7 @@ Carbon Theme installs like any Frappe app. Two things are specific to it: the th
 ## Before you start
 
 - A bench with Frappe v16, 16.50 or later, that serves no site you want to keep in Frappe's own look. The theme applies to every site on the bench, whether or not the app is installed on it: see [Limitations](troubleshooting.md#limitations).
-- Node and yarn on the bench machine. The stylesheets are compiled from the app's npm dependencies, such as `@carbon/styles`.
+- Node and pnpm; corepack enable installs the pnpm version named in package.json on the bench machine. The stylesheets are compiled from the app's npm dependencies, such as `@carbon/styles`.
 - A System Manager login on the site, to open **Carbon Settings** afterwards.
 
 ## Install
@@ -26,7 +26,7 @@ bench build
 
 `version-16` is the release branch: it always holds the latest release. To follow unreleased changes, use `--branch develop` instead.
 
-Run a full `bench build`, not a partial one such as `bench build --apps frappe`. The theme's stylesheets carry the same names as Frappe's, and the build that runs last decides which ones the site serves. After compiling, the build runs the app's own `yarn build`, which points the names back at the theme's files (`scripts/patch-assets.ts`), checks the theme against the installed Frappe and builds the AI assistant's bundle.
+Run a full `bench build`, not a partial one such as `bench build --apps frappe`. The theme's stylesheets carry the same names as Frappe's, and the build that runs last decides which ones the site serves. After compiling, the build runs the app's own `pnpm run build`, which points the names back at the theme's files (`scripts/patch-assets.ts`), checks the theme against the installed Frappe and builds the AI assistant's bundle.
 
 `bench get-app` installs the npm dependencies. If the first build stops on a missing import, run `bench setup requirements` and build again.
 

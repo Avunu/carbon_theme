@@ -17,7 +17,7 @@
 //     the dark layer is re-declared inside the zone. See _colors-semantic-zone.scss.
 //
 // The step arithmetic below is colors.css, transcribed (v16.50.0, :183-327 for
-// light and :739-1132 for dark). `yarn audit:drift` compiles these mixins and
+// light and :739-1132 for dark). `pnpm run audit:drift` compiles these mixins and
 // compares every name they declare with colors.css (check 4c), so a frappe that
 // re-indexes the layer fails there instead of leaving this quietly wrong.
 @use "sass:map";

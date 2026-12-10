@@ -49,7 +49,7 @@ With Frappe's built-in Flow (Frappe 16.60 and later), the header gets an AI assi
 
 - A bench with Frappe v16, 16.50 or later. The app declares `frappe >=16.0.0,<17.0.0`, but its stylesheets import files that only exist from Frappe 16.50.
 - A bench of its own. The theme replaces Frappe's stylesheets for the whole bench, including sites that do not have the app installed: see [Limitations](troubleshooting.md#limitations).
-- Node and yarn on the machine that builds the assets, as for any Frappe app with a `package.json`.
+- Node and pnpm; corepack enable installs the pnpm version named in package.json on the machine that builds the assets, as for any Frappe app with a `package.json`.
 - ERPNext is not required. The app works with any Frappe apps and is tested with ERPNext and HRMS.
 - For the AI assistant only: Frappe 16.60 or later, whose built-in Flow it talks to.
 

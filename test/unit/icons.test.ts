@@ -146,7 +146,7 @@ describe("icon manifest", () => {
 
 describe("committed generated icons", () => {
 	// needs @carbon/icons installed: it regenerates the files and compares them
-	it("are what the manifest and the installed @carbon/icons generate (run `yarn codegen` if this fails)", () => {
+	it("are what the manifest and the installed @carbon/icons generate (run `pnpm run codegen` if this fails)", () => {
 		const findings: string[] = [];
 		auditGeneratedIcons(appRoot, (message) => findings.push(message));
 		assert.deepEqual(findings, []);

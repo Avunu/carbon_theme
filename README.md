@@ -44,7 +44,7 @@ Full documentation: [docs.avunu.net/carbon-theme/docs/](https://docs.avunu.net/c
 - **Carbon charts:** `frappe.Chart` gets Carbon's 14-colour categorical palettes when the caller passes no colours, and charts re-theme when the desk theme changes.
 - **IBM Plex** fonts, self-hosted, with IBM Plex Mono for numbers and dates in tables.
 - **AI assistant panel:** with Frappe's built-in Flow (Frappe 16.60 and later), the header gets a Carbon AI Chat panel that replaces Flow's own, with conversation history, feedback and file attachments.
-- **Drift audits** (`yarn audit:drift`) that fail when a Carbon token, a Frappe selector or the asset shadow the theme depends on has changed, because those breakages are otherwise silent.
+- **Drift audits** (`pnpm run audit:drift`) that fail when a Carbon token, a Frappe selector or the asset shadow the theme depends on has changed, because those breakages are otherwise silent.
 
 <!-- frappe-nix:begin compatibility -->
 
