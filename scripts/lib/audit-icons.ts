@@ -199,13 +199,13 @@ export function auditGeneratedIcons(appRoot: string, warn: Warn): void {
 		const abs = path.join(appRoot, file.path);
 		const shown = path.relative(path.join(appRoot, "carbon_theme", "public"), abs);
 		if (!fs.existsSync(abs)) {
-			warn(`${shown} is missing — run \`yarn codegen\``);
+			warn(`${shown} is missing — run \`pnpm run codegen\``);
 			continue;
 		}
 		const problems = diffGeneratedFile(file.path, file.text, fs.readFileSync(abs, "utf-8"));
 		if (problems.length) {
 			warn(
-				`${shown} is not what icon-manifest.ts and @carbon/icons ${carbon.version} generate (${problems.slice(0, 3).join("; ")}${problems.length > 3 ? "; …" : ""}) — run \`yarn codegen\``,
+				`${shown} is not what icon-manifest.ts and @carbon/icons ${carbon.version} generate (${problems.slice(0, 3).join("; ")}${problems.length > 3 ? "; …" : ""}) — run \`pnpm run codegen\``,
 			);
 		}
 	}

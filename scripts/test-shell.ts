@@ -18,7 +18,7 @@
  *   CF_SITE_URL=http://127.0.0.1:8889 node scripts/test-shell.ts assistant
  *
  * The `assistant` suite (AI chat; scripts/shell/assistant.ts) additionally needs flow
- * installed and `yarn build:chat` run, and skips itself when flow is absent.
+ * installed and `pnpm run build:chat` run, and skips itself when flow is absent.
  * The `pagehead` suite (scripts/shell/pagehead.ts) drives the page head on existing
  * documents every site has (a Role, a Language) and never saves.
  *

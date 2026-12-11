@@ -15,7 +15,7 @@
  *       `.octicon-*` classes backed by a CSS mask
  *   scripts/audit-tokens.ts reads it to prove every emitter in the installed
  *   apps is either bridged or deliberately not (LEGACY_UNMAPPED), so a new
- *   `fa-foo` in an app, or a Carbon rename, fails `yarn audit:drift` instead of
+ *   `fa-foo` in an app, or a Carbon rename, fails `pnpm run audit:drift` instead of
  *   rendering as a blank box in production. Each legacy entry names the apps
  *   that emit it, and the audit holds that list to what it finds: an entry no
  *   scanned app emits any more, or an app emitting a class its entry does not

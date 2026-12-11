@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# carbon_theme's own steps of `ci / typecheck` (`yarn -s ci:typecheck`, run by
+# carbon_theme's own steps of `ci / typecheck` (`pnpm run -s ci:typecheck`, run by
 # `frappe-nix gate typecheck` after the managed steps):
 #
 #   check:major   package.json's major is the frappe major the flake pins
-#   codegen       `yarn codegen` leaves the committed generated files unchanged
+#   codegen       `pnpm run codegen` leaves the committed generated files unchanged
 #   compile       the standalone SCSS compile against frappe's sources
 #   audit:drift   the token, markup and ai-chat audits, strict, against frappe,
 #                 erpnext and hrms at the revisions flake.lock pins
@@ -14,7 +14,7 @@
 # under --strict when an app flake.lock pins is missing, so this lays the
 # pinned trees out side by side, as in a bench, under .dev-dist/ci-apps/.
 #
-# Locally, in the dev shell: `yarn -s ci:typecheck` (frappe-nix fetches and
+# Locally, in the dev shell: `pnpm run -s ci:typecheck` (frappe-nix fetches and
 # hash-checks each tree the first time).
 set -euo pipefail
 
@@ -35,22 +35,22 @@ step() {
 }
 
 generated_current() {
-	yarn -s codegen
+	pnpm run -s codegen
 	git diff --exit-code -- carbon_theme/public/js/generated carbon_theme/public/scss/generated \
 		carbon_theme/public/fonts || {
-		echo "yarn codegen changed committed files: run it and commit the result" >&2
+		echo "pnpm run codegen changed committed files: run it and commit the result" >&2
 		return 1
 	}
 	local untracked
 	untracked="$(git ls-files --others --exclude-standard -- carbon_theme/public/js/generated \
 		carbon_theme/public/scss/generated carbon_theme/public/fonts)"
 	if [ -n "$untracked" ]; then
-		printf 'yarn codegen wrote untracked files:\n%s\n' "$untracked" >&2
+		printf 'pnpm run codegen wrote untracked files:\n%s\n' "$untracked" >&2
 		return 1
 	fi
 }
 
-step "check:major" yarn -s check:major
+step "check:major" pnpm run -s check:major
 step "generated files are current" generated_current
 
 apps=".dev-dist/ci-apps"
@@ -62,7 +62,7 @@ for app in erpnext hrms; do
 done
 export FRAPPE_PATH="$PWD/$apps/frappe"
 
-step "compile" yarn -s compile
-step "audit:drift" yarn -s audit:drift
+step "compile" pnpm run -s compile
+step "audit:drift" pnpm run -s audit:drift
 
 exit $status

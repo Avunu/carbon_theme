@@ -188,11 +188,11 @@ const chatDist = path.join(appRoot, "carbon_theme", "public", "dist", "ai_chat")
 const chatManifestPath = path.join(chatDist, "manifest.json");
 if (!fs.existsSync(chatDist)) {
 	console.log(
-		"[audit-markup] public/dist/ai_chat not built — run `yarn build:chat` (the AI assistant cannot load without it)",
+		"[audit-markup] public/dist/ai_chat not built — run `pnpm run build:chat` (the AI assistant cannot load without it)",
 	);
 } else if (!fs.existsSync(chatManifestPath)) {
 	warn(
-		"public/dist/ai_chat has no manifest.json — the build was interrupted or never finished. Run `yarn build:chat`.",
+		"public/dist/ai_chat has no manifest.json — the build was interrupted or never finished. Run `pnpm run build:chat`.",
 	);
 } else {
 	checkChatDist();
@@ -215,7 +215,9 @@ function checkChatDist(): void {
 		if (typeof name !== "string") {
 			warn(`dist/ai_chat/manifest.json has no "${key}" string — the loader will reject it`);
 		} else if (!fs.existsSync(path.join(chatDist, name))) {
-			warn(`dist/ai_chat/manifest.json names ${key} ${name}, which does not exist. Run \`yarn build:chat\`.`);
+			warn(
+				`dist/ai_chat/manifest.json names ${key} ${name}, which does not exist. Run \`pnpm run build:chat\`.`,
+			);
 		}
 	}
 
@@ -240,7 +242,7 @@ function checkChatDist(): void {
 	if (missing.size) {
 		warn(
 			`dist/ai_chat imports ${missing.size} file(s) that do not exist (e.g. ${[...missing][0]}) — ` +
-				`a partial or hand-edited build. Run \`yarn build:chat\`.`,
+				`a partial or hand-edited build. Run \`pnpm run build:chat\`.`,
 		);
 	}
 }

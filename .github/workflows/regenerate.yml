@@ -1,7 +1,7 @@
 name: regenerate
 
 # Repairs the codegen output where it drifted. `ci / typecheck` fails when
-# `yarn codegen` would change a committed file (scripts/ci-typecheck.sh); this
+# `pnpm run codegen` would change a committed file (scripts/ci-typecheck.sh); this
 # job runs it and commits the result back to the branch, so a branch that only
 # needs regenerating (an @carbon/icons or @ibm/plex bump, say) goes green
 # without a human re-running codegen.
@@ -56,12 +56,14 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref_name }}
           persist-credentials: false
+      # Reads the pnpm version from the packageManager field in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
-      - run: yarn install --frozen-lockfile --non-interactive
+      - run: pnpm install --frozen-lockfile
       - name: Regenerate the codegen output
-        run: yarn codegen
+        run: pnpm run codegen
       - name: Make the patch
         id: diff
         run: |

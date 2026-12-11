@@ -39,8 +39,8 @@
 		"test:unit": "node --test --experimental-test-coverage --test-coverage-include='carbon_theme/public/js/**' --test-coverage-lines=50 'test/unit/**/*.test.ts'",
 		"test:tables": "node scripts/test-tables.ts",
 		"test:shell": "node scripts/test-shell.ts",
-		"check": "yarn -s format:check && yarn -s lint && yarn -s lint:css && yarn -s typecheck && yarn -s test:unit",
-		"upgrade": "npx npm-check-updates -u && yarn install && yarn build"
+		"check": "pnpm run -s format:check && pnpm run -s lint && pnpm run -s lint:css && pnpm run -s typecheck && pnpm run -s test:unit",
+		"upgrade": "npx npm-check-updates -u && pnpm install && pnpm run build"
 	},
 	"dependencies": {
 		"@carbon/ai-chat-components": "1.15.0",
@@ -68,7 +68,69 @@
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "yarn@1.22.22",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "10.34.9"
+		}
+	},
+	"pnpm": {
+		"overrides": {
+			"@carbon/ai-chat-components@1.15.0>@carbon/icon-helpers": "10.85.0",
+			"@carbon/ai-chat-components@1.15.0>@carbon/icons": "11.92.0",
+			"@carbon/ai-chat-components@1.15.0>@carbon/styles": "1.120.0",
+			"@carbon/charts@1.27.27>@carbon/colors": "11.62.0",
+			"@carbon/web-components@2.64.0>@carbon/icons": "11.92.0",
+			"@carbon/web-components@2.64.0>@carbon/styles": "1.120.0",
+			"@parcel/watcher@2.6.0>picomatch": "4.0.5",
+			"css-tree@3.2.1>source-map-js": "1.2.2",
+			"sass@1.108.2>source-map-js": "1.2.2",
+			"stylelint-scss@7.5.0>@csstools/css-parser-algorithms": "4.0.3",
+			"stylelint-scss@7.5.0>@csstools/css-tokenizer": "4.0.3",
+			"stylelint-scss@7.5.0>postcss-selector-parser": "7.1.6",
+			"tinyglobby@0.2.17>picomatch": "4.0.5",
+			"@carbon/styles@1.120.0>@carbon/colors": "11.62.0",
+			"@carbon/styles@1.120.0>@carbon/grid": "11.66.0",
+			"@carbon/styles@1.120.0>@carbon/layout": "11.63.0",
+			"@carbon/styles@1.120.0>@carbon/motion": "11.57.0",
+			"@carbon/styles@1.120.0>@carbon/themes": "11.86.0",
+			"@carbon/styles@1.120.0>@carbon/type": "11.71.0",
+			"@carbon/grid@11.66.0>@carbon/layout": "11.63.0",
+			"@carbon/themes@11.86.0>@carbon/colors": "11.62.0",
+			"@carbon/themes@11.86.0>@carbon/layout": "11.63.0",
+			"@carbon/themes@11.86.0>@carbon/type": "11.71.0",
+			"@carbon/type@11.71.0>@carbon/grid": "11.66.0",
+			"@carbon/type@11.71.0>@carbon/layout": "11.63.0"
+		},
+		"onlyBuiltDependencies": [
+			"@carbon/ai-chat-components",
+			"@carbon/charts",
+			"@carbon/colors",
+			"@carbon/feature-flags",
+			"@carbon/grid",
+			"@carbon/icon-helpers",
+			"@carbon/icons",
+			"@carbon/layout",
+			"@carbon/motion",
+			"@carbon/styles",
+			"@carbon/themes",
+			"@carbon/type",
+			"@carbon/utilities",
+			"@carbon/utils-position",
+			"@carbon/web-components",
+			"@ibm/plex",
+			"@ibm/plex-mono",
+			"@ibm/plex-sans",
+			"@ibm/plex-sans-arabic",
+			"@ibm/plex-sans-devanagari",
+			"@ibm/plex-sans-hebrew",
+			"@ibm/plex-sans-thai",
+			"@ibm/plex-sans-thai-looped",
+			"@ibm/plex-serif",
+			"@parcel/watcher",
+			"esbuild"
+		]
+	},
 	"frappe": {
 		"major": "16",
 		"branch": "version-16"
