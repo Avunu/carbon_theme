@@ -2,15 +2,15 @@
 # yarn lockfile v1
 
 
-"@carbon/ai-chat-components@1.15.0":
-  version "1.15.0"
-  resolved "https://registry.yarnpkg.com/@carbon/ai-chat-components/-/ai-chat-components-1.15.0.tgz#e1cc996f61624f54769c58ae2a3fc520dd39735d"
-  integrity sha512-vIiRZru4wbNS3KzD1Zh7YIuwWS8CRwTgeXTLdyVx0NFeNS9r1edYfKYJUpwsZHA6uhs20lZ1L2Q6bbqRm8gnOA==
+"@carbon/ai-chat-components@1.16.0":
+  version "1.16.0"
+  resolved "https://registry.yarnpkg.com/@carbon/ai-chat-components/-/ai-chat-components-1.16.0.tgz#b3ae5d9ff894b8c81ea54d1a9b8519c2c7cce1ba"
+  integrity sha512-KYxLWc49d/yveXR7OywmU8F3F91RqI0nX7dtrpvZhMWgkdZ4uLSKxUXkn6Y4cR+FSN2VLRbgrTQILRwui9Pozw==
   dependencies:
     "@carbon/icon-helpers" "^10.47.0"
     "@carbon/icons" "^11.53.0"
     "@carbon/styles" "^1.106.0"
-    "@carbon/utilities" "^0.24.0"
+    "@carbon/utilities" "^0.30.0"
     "@carbon/web-components" "^2.58.1"
     "@codemirror/autocomplete" "^6.20.0"
     "@codemirror/commands" "^6.10.1"
@@ -53,16 +53,16 @@
     "@tiptap/extensions" "^3.22.5"
     "@tiptap/pm" "^3.22.5"
     "@tiptap/suggestion" "^3.22.5"
-    dompurify "^3.4.16"
+    dompurify "^3.5.1"
     lit "^3.1.0"
     lodash-es "^4.18.1"
     markdown-it "^14.3.3"
     tslib "^2.6.3"
 
-"@carbon/charts@1.27.27":
-  version "1.27.27"
-  resolved "https://registry.yarnpkg.com/@carbon/charts/-/charts-1.27.27.tgz#47a825f6416720ea9db4b5c92820a2285aa6dc9e"
-  integrity sha512-kTaGnZh+MGSVHZ+fb1zIuDtljN0yhORrLJUTON+yr+nn41goQ/K7kbBz65QJZIn2m9M4qW3Luz3AFaj/CzbPHA==
+"@carbon/charts@1.27.28":
+  version "1.27.28"
+  resolved "https://registry.yarnpkg.com/@carbon/charts/-/charts-1.27.28.tgz#2688f23364d8b9ef0c1d587512448455e63ef09c"
+  integrity sha512-HGNDLIOkpu0uWDAn6FDHFAx32bfWLl9zW+nfdI8J/PnexMEqtHLyru2rbRwNcF7hoeRDWa45DPRJvejJwWznDA==
   dependencies:
     "@carbon/colors" "^11.37.0"
     "@carbon/utils-position" "^1.3.0"
@@ -73,20 +73,13 @@
     d3-cloud "^1.2.7"
     d3-sankey "^0.12.3"
     date-fns "^4.1.0"
-    dompurify "^3.4.16"
+    dompurify "^3.5.1"
     html-to-image "1.11.11"
     lodash-es "^4.18.0"
     topojson-client "^3.1.0"
     tslib "^2.8.1"
 
-"@carbon/colors@^11.37.0", "@carbon/colors@^11.62.0":
-  version "11.62.0"
-  resolved "https://registry.yarnpkg.com/@carbon/colors/-/colors-11.62.0.tgz#009f5039aabfff6a6de4bb67bfe870562fee8258"
-  integrity sha512-xdOpneCuNgMDcH/38BLHmPpB4hDrMNf5+flYXGCI2KuMx+d4r6ByaKqpteaWnXzwu8CA4PBflUovoD0wTYBsHQ==
-  dependencies:
-    "@ibm/telemetry-js" "^1.5.0"
-
-"@carbon/colors@^11.63.0":
+"@carbon/colors@^11.37.0", "@carbon/colors@^11.63.0":
   version "11.63.0"
   resolved "https://registry.yarnpkg.com/@carbon/colors/-/colors-11.63.0.tgz#b6ad7525e18c721bcfad3baa15c9c3bee22bcc23"
   integrity sha512-B3dvGRCCNuho6y1W/zWBDniFczdui9jWMpIEIs1/IBUSBjbobPgwIJv4T2knnrT1dDmaqftxVGv+rSdPIySnGQ==
@@ -98,14 +91,6 @@
   resolved "https://registry.yarnpkg.com/@carbon/feature-flags/-/feature-flags-1.12.0.tgz#9ba8e114174807ea688213cc49e3fad764632085"
   integrity sha512-cJU8Qp6Q/THiXUCQvx20O4gq1ru5umijEPDLlaTda1CmrDxbGUnTOTVBoxNu2zzBKvADPlT3FzW6M2lvO76+0Q==
   dependencies:
-    "@ibm/telemetry-js" "^1.5.0"
-
-"@carbon/grid@^11.66.0":
-  version "11.66.0"
-  resolved "https://registry.yarnpkg.com/@carbon/grid/-/grid-11.66.0.tgz#dc5b972ef1d6cd56c84776bf59e4adbc992720c7"
-  integrity sha512-yeNsn3dnxn8cVWsT7Vfj6bgbfMUzM7+ZRCtxYq+fMnTw3LeiFBUz6eVEh7LMhUoGf+zyz/njHn1NXKtdhGGglw==
-  dependencies:
-    "@carbon/layout" "^11.63.0"
     "@ibm/telemetry-js" "^1.5.0"
 
 "@carbon/grid@^11.67.0":
@@ -123,38 +108,17 @@
   dependencies:
     "@ibm/telemetry-js" "^1.2.1"
 
-"@carbon/icon-helpers@^10.47.0":
-  version "10.85.0"
-  resolved "https://registry.yarnpkg.com/@carbon/icon-helpers/-/icon-helpers-10.85.0.tgz#33527c06933a728f1f71db9bbd1dbcb5413267da"
-  integrity sha512-slX8RET9XZ0rvlXEvW8LbNM26nNo0d8/I2cva/oBX/DVdBSn6FnH7BHBPChFzbzYZjMb+YGhBafUa3sLuE3RDA==
-  dependencies:
-    "@ibm/telemetry-js" "^1.5.0"
-
-"@carbon/icon-helpers@^10.86.0":
+"@carbon/icon-helpers@^10.47.0", "@carbon/icon-helpers@^10.86.0":
   version "10.86.0"
   resolved "https://registry.yarnpkg.com/@carbon/icon-helpers/-/icon-helpers-10.86.0.tgz#95b046a031427c42e649bdb487a86ed54924d7e4"
   integrity sha512-ARHu9UdkoUfAcN308uoSvo6m5wxsrEcSMsDA/dn0pKCrzRjuvDwMyZaSuslI4E5Q2rtU/R/lZXu+aMxAt5qz9Q==
   dependencies:
     "@ibm/telemetry-js" "^1.5.0"
 
-"@carbon/icons@11.93.0":
+"@carbon/icons@11.93.0", "@carbon/icons@^11.53.0", "@carbon/icons@^11.89.0":
   version "11.93.0"
   resolved "https://registry.yarnpkg.com/@carbon/icons/-/icons-11.93.0.tgz#0c4c6c47348eac6e7294c8528214c664c723f33e"
   integrity sha512-4bHefe+RadNACGH3cZuW6e8p6jOEHLV3K1SYn2LfJXXhwI9fHCQKB8n7jN/N9tFXeBier/3xU+ZQi45Ua04Oag==
-  dependencies:
-    "@ibm/telemetry-js" "^1.5.0"
-
-"@carbon/icons@^11.53.0", "@carbon/icons@^11.89.0":
-  version "11.92.0"
-  resolved "https://registry.yarnpkg.com/@carbon/icons/-/icons-11.92.0.tgz#c7c47b34eaaede6bb56807d1980b0febb8db1a1e"
-  integrity sha512-Xtb4IH/huGjbk25Un6ugDuBC4CtbbNndUGZoc4qjv2cyPAy75VwKQ802gskur/R1+ZOs+aWFK+Vqve6LntIEfg==
-  dependencies:
-    "@ibm/telemetry-js" "^1.5.0"
-
-"@carbon/layout@^11.63.0":
-  version "11.63.0"
-  resolved "https://registry.yarnpkg.com/@carbon/layout/-/layout-11.63.0.tgz#e6539b8215317468559e378f84d1f97ede98456f"
-  integrity sha512-crAS//pE8xmRZmz4ecx96UUScTfaipVYJNR5qOaku5PoJRjiYvqn8CY5Dmd087bjurO4pt/H33V6dv9qBnqzQg==
   dependencies:
     "@ibm/telemetry-js" "^1.5.0"
 
@@ -165,13 +129,6 @@
   dependencies:
     "@ibm/telemetry-js" "^1.5.0"
 
-"@carbon/motion@^11.57.0":
-  version "11.57.0"
-  resolved "https://registry.yarnpkg.com/@carbon/motion/-/motion-11.57.0.tgz#cccb8c781ae955b34bb228b63e86ba17e70a0da7"
-  integrity sha512-SLZcF3L+7h4BBbmwm/+AuTvVo5r0Jjjpw/lUY5YzStfLP7zM8DOPTCZuYWUji3N2uJVN4EKRTO+KwAl1fCDA0A==
-  dependencies:
-    "@ibm/telemetry-js" "^1.5.0"
-
 "@carbon/motion@^11.58.0":
   version "11.58.0"
   resolved "https://registry.yarnpkg.com/@carbon/motion/-/motion-11.58.0.tgz#d64e5da295509637e0a50d443211ad94a6698706"
@@ -179,7 +136,7 @@
   dependencies:
     "@ibm/telemetry-js" "^1.5.0"
 
-"@carbon/styles@1.121.0":
+"@carbon/styles@1.121.0", "@carbon/styles@^1.106.0", "@carbon/styles@^1.116.0":
   version "1.121.0"
   resolved "https://registry.yarnpkg.com/@carbon/styles/-/styles-1.121.0.tgz#8248ff711ec31af8c17b12ae9aaf612823a694b0"
   integrity sha512-a50z8Zy763zy4VD1+p/vuZVLzXXOyD1+5ipFtCd2eEqrnj7VThsIQyC+RUwMQ414OUYEACPmP1SXgWI2XVwjQw==
@@ -202,40 +159,6 @@
     "@ibm/plex-serif" "2.0.0"
     "@ibm/telemetry-js" "^1.5.0"
 
-"@carbon/styles@^1.106.0", "@carbon/styles@^1.116.0":
-  version "1.120.0"
-  resolved "https://registry.yarnpkg.com/@carbon/styles/-/styles-1.120.0.tgz#94693c1a4d465a9808677bea2b0e469f72804b37"
-  integrity sha512-cfMYo8CeBIJZwKaVIkRIBEli+giVbweZXrqDivTjWAmONZpq6uFQigNrGDRGSiJcnE9wh9A8JZ9UW1ahXabwGQ==
-  dependencies:
-    "@carbon/colors" "^11.62.0"
-    "@carbon/feature-flags" "^1.12.0"
-    "@carbon/grid" "^11.66.0"
-    "@carbon/layout" "^11.63.0"
-    "@carbon/motion" "^11.57.0"
-    "@carbon/themes" "^11.86.0"
-    "@carbon/type" "^11.71.0"
-    "@ibm/plex" "6.4.1"
-    "@ibm/plex-mono" "2.5.0"
-    "@ibm/plex-sans" "1.1.0"
-    "@ibm/plex-sans-arabic" "1.1.0"
-    "@ibm/plex-sans-devanagari" "1.1.0"
-    "@ibm/plex-sans-hebrew" "1.1.0"
-    "@ibm/plex-sans-thai" "1.1.0"
-    "@ibm/plex-sans-thai-looped" "1.1.0"
-    "@ibm/plex-serif" "2.0.0"
-    "@ibm/telemetry-js" "^1.5.0"
-
-"@carbon/themes@^11.86.0":
-  version "11.86.0"
-  resolved "https://registry.yarnpkg.com/@carbon/themes/-/themes-11.86.0.tgz#0910466fd29af8405f51e24fc2bcf2fe678bf68f"
-  integrity sha512-hqoDEfhAhrtoVgjmsRCaIvTJ8CDdvAm4iwnA1g8LftcB1ik4IazH5NucY1f6Ttoran4obpjUTRNtOxQVAZhK1Q==
-  dependencies:
-    "@carbon/colors" "^11.62.0"
-    "@carbon/layout" "^11.63.0"
-    "@carbon/type" "^11.71.0"
-    "@ibm/telemetry-js" "^1.5.0"
-    color "^4.0.0"
-
 "@carbon/themes@^11.87.0":
   version "11.87.0"
   resolved "https://registry.yarnpkg.com/@carbon/themes/-/themes-11.87.0.tgz#dc49313652d55963800f751b725167a174e97890"
@@ -247,15 +170,6 @@
     "@ibm/telemetry-js" "^1.5.0"
     color "^4.0.0"
 
-"@carbon/type@^11.71.0":
-  version "11.71.0"
-  resolved "https://registry.yarnpkg.com/@carbon/type/-/type-11.71.0.tgz#1eed077d09e42e7b4095a3c078d9e226e2ef6ab7"
-  integrity sha512-9HXTa7VWbACP9yrx4iK/OiNhW4D09KmFK0y414KNlET27ZsAoJHbyWict4HylTxnDWgUVGbd0JiCp2XDm9nwsg==
-  dependencies:
-    "@carbon/grid" "^11.66.0"
-    "@carbon/layout" "^11.63.0"
-    "@ibm/telemetry-js" "^1.5.0"
-
 "@carbon/type@^11.72.0":
   version "11.72.0"
   resolved "https://registry.yarnpkg.com/@carbon/type/-/type-11.72.0.tgz#3594b2d7c0283901222ed1cc500ef0d737645d7f"
@@ -265,18 +179,19 @@
     "@carbon/layout" "^11.64.0"
     "@ibm/telemetry-js" "^1.5.0"
 
-"@carbon/utilities@^0.24.0":
-  version "0.24.0"
-  resolved "https://registry.yarnpkg.com/@carbon/utilities/-/utilities-0.24.0.tgz#bd35141b538c5dbb8db2c219c6fb28e0ccec885b"
-  integrity sha512-tEA0kcLAns9PsYk/ey9EgXzIhli+zeBHLOAfrwTpmt20uw3jmot5CyGAbb8waRqajYtoa9WLa78BpfpzFYYV1g==
-  dependencies:
-    "@ibm/telemetry-js" "^1.6.1"
-    "@internationalized/number" "^3.6.1"
-
 "@carbon/utilities@^0.26.0":
   version "0.26.0"
   resolved "https://registry.yarnpkg.com/@carbon/utilities/-/utilities-0.26.0.tgz#8be27867916dd6d14b735d6a1fda4d4481609ad3"
   integrity sha512-mOyNMwlrkNwEB5roLAcd1KqjSPuaJ35hfEjS7aUMLJXFnh4r61Z/9R8nhPD2SnFK8ZnQgWPm6uuaHCqvr0aj/Q==
+  dependencies:
+    "@ibm/telemetry-js" "^1.6.1"
+    "@internationalized/number" "^3.6.1"
+    temporal-polyfill "^1.0.4"
+
+"@carbon/utilities@^0.30.0":
+  version "0.30.0"
+  resolved "https://registry.yarnpkg.com/@carbon/utilities/-/utilities-0.30.0.tgz#666bad089ed4fdf61fabb409a266f25529b4d2d1"
+  integrity sha512-DYBQB3sfPhlBKWfBQxeZglIbtel689YWGVOeY1tcTqSxQ4/e2LdVGIeBgKGVsb1LZzUHagrps9UEVs0TCbeKnQ==
   dependencies:
     "@ibm/telemetry-js" "^1.6.1"
     "@internationalized/number" "^3.6.1"
@@ -843,13 +758,6 @@
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@ibm/plex-sans-thai/-/plex-sans-thai-1.1.0.tgz#d5b7490f349d641d13fa3a6bb8ce27f5b70e69e2"
   integrity sha512-vk7IrjdO69eEElJpFBppCha/wvU48DFyVuDewcfIf5L6Z11s0vbROANCvKipVPRUz1LE4ron8KoitWGcl3AlfA==
-  dependencies:
-    "@ibm/telemetry-js" "^1.6.1"
-
-"@ibm/plex-sans@1.1.0":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@ibm/plex-sans/-/plex-sans-1.1.0.tgz#44a45a8e269870221c431eb4e8023dca6ed21ceb"
-  integrity sha512-WPgvO6Yfj2w5YbhyAr1tv95RUz4LRJlqN+CmYvBglabXteufP1D1E9BABMde+ZIKdRbFJDoKF5eQzfhpnbgZcQ==
   dependencies:
     "@ibm/telemetry-js" "^1.6.1"
 
@@ -2207,7 +2115,7 @@ detect-libc@^2.0.3:
   resolved "https://registry.yarnpkg.com/detect-libc/-/detect-libc-2.1.2.tgz#689c5dcdc1900ef5583a4cb9f6d7b473742074ad"
   integrity sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==
 
-dompurify@^3.4.16:
+dompurify@^3.5.1:
   version "3.5.1"
   resolved "https://registry.yarnpkg.com/dompurify/-/dompurify-3.5.1.tgz#554f0ec067e61a0952c4d922e4a89b0809331558"
   integrity sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==
