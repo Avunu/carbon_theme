@@ -68,7 +68,12 @@
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "pnpm@10.34.9",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "10.34.9"
+		}
+	},
 	"pnpm": {
 		"overrides": {
 			"@carbon/ai-chat-components@1.15.0>@carbon/icon-helpers": "10.85.0",
@@ -80,8 +85,8 @@
 			"@parcel/watcher@2.6.0>picomatch": "4.0.5",
 			"css-tree@3.2.1>source-map-js": "1.2.2",
 			"sass@1.108.2>source-map-js": "1.2.2",
-			"stylelint-scss@7.5.0>@csstools/css-parser-algorithms": "4.0.0",
-			"stylelint-scss@7.5.0>@csstools/css-tokenizer": "4.0.0",
+			"stylelint-scss@7.5.0>@csstools/css-parser-algorithms": "4.0.3",
+			"stylelint-scss@7.5.0>@csstools/css-tokenizer": "4.0.3",
 			"stylelint-scss@7.5.0>postcss-selector-parser": "7.1.6",
 			"tinyglobby@0.2.17>picomatch": "4.0.5",
 			"@carbon/styles@1.120.0>@carbon/colors": "11.62.0",
