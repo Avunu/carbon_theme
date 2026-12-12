@@ -1,5 +1,14 @@
 # Changelog
 
+## [16.5.2](https://github.com/Avunu/carbon_theme/compare/v16.5.1...v16.5.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump actions/setup-node ([5592bd1](https://github.com/Avunu/carbon_theme/commit/5592bd1b8412fcdab760734cda1a28d1e1084c3b))
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 in the actions group ([#210](https://github.com/Avunu/carbon_theme/issues/210)) ([5592bd1](https://github.com/Avunu/carbon_theme/commit/5592bd1b8412fcdab760734cda1a28d1e1084c3b))
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 ([#209](https://github.com/Avunu/carbon_theme/issues/209)) ([2247aa1](https://github.com/Avunu/carbon_theme/commit/2247aa14b469acf57aafa549699e8f3b5deb55c1))
+
 ## [16.5.1](https://github.com/Avunu/carbon_theme/compare/v16.5.0...v16.5.1) (2026-12-07)
 
 
