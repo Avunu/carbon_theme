@@ -43,11 +43,11 @@
 		"upgrade": "npx npm-check-updates -u && yarn install && yarn build"
 	},
 	"dependencies": {
-		"@carbon/ai-chat-components": "1.15.0",
-		"@carbon/charts": "1.27.27",
+		"@carbon/ai-chat-components": "1.16.0",
+		"@carbon/charts": "1.27.28",
 		"@carbon/styles": "1.121.0",
 		"@tanstack/table-core": "9.3.1",
-		"@tanstack/virtual-core": "3.19.17"
+		"@tanstack/virtual-core": "3.20.0"
 	},
 	"devDependencies": {
 		"@carbon/icon-helpers": "^10.86.0",
