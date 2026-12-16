@@ -39,8 +39,8 @@
 		"test:unit": "node --test --experimental-test-coverage --test-coverage-include='carbon_theme/public/js/**' --test-coverage-lines=50 'test/unit/**/*.test.ts'",
 		"test:tables": "node scripts/test-tables.ts",
 		"test:shell": "node scripts/test-shell.ts",
-		"check": "yarn -s format:check && yarn -s lint && yarn -s lint:css && yarn -s typecheck && yarn -s test:unit",
-		"upgrade": "npx npm-check-updates -u && yarn install && yarn build"
+		"check": "pnpm -s run format:check && pnpm -s run lint && pnpm -s run lint:css && pnpm -s run typecheck && pnpm -s run test:unit",
+		"upgrade": "npx npm-check-updates -u && pnpm install && pnpm run build"
 	},
 	"dependencies": {
 		"@carbon/ai-chat-components": "1.15.0",
@@ -50,8 +50,16 @@
 		"@tanstack/virtual-core": "3.19.17"
 	},
 	"devDependencies": {
+		"@carbon/colors": "^11.62.0",
+		"@carbon/feature-flags": "^1.12.0",
+		"@carbon/grid": "^11.66.0",
 		"@carbon/icon-helpers": "^10.86.0",
 		"@carbon/icons": "11.93.0",
+		"@carbon/layout": "^11.63.0",
+		"@carbon/motion": "^11.58.0",
+		"@carbon/themes": "^11.87.0",
+		"@carbon/type": "^11.71.0",
+		"@carbon/web-components": "^2.58.1",
 		"@ibm/plex-mono": "2.5.0",
 		"@ibm/plex-sans": "2.0.0",
 		"@types/node": "^26.6.11",
@@ -65,10 +73,15 @@
 		"stylelint-config-standard-scss": "^18.0.0",
 		"typescript": "^7.0.2"
 	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0"
+		}
+	},
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "yarn@1.22.22",
 	"frappe": {
 		"major": "16",
 		"branch": "version-16"

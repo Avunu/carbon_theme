@@ -93,7 +93,7 @@ siblings = ["erpnext", "hrms"]
 site = "carbon.localhost"
 # patch-assets, the audits and the AI-chat bundle are a real build step
 build = true
-# `yarn codegen` output; its freshness is checked by `ci:typecheck` (ci / typecheck).
+# `pnpm codegen` output; its freshness is checked by `ci:typecheck` (ci / typecheck).
 # Kept out of the formatters, linters and validate_copyright (the icon data is
 # IBM's, under Apache-2.0); the .ts modules are still type-checked. The codegen
 # formats its own output (scripts/lib/format.ts).
@@ -122,7 +122,7 @@ bootstrap-sha = "3c33bb4b9f57d49bf200a3dc1ec54138c55faa82"
 enable = true
 
 [tool.frappe-nix.typescript]
-# the default, plus the standalone table demo (`yarn dev:table`)
+# the default, plus the standalone table demo (`pnpm dev:table`)
 browser-include = [
 	"carbon_theme/public/js/**/*.ts",
 	"carbon_theme/public/js/**/*.d.ts",
@@ -153,3 +153,6 @@ overrides = [
 	# the standalone table demo runs in a browser page and logs to it
 	{ files = ["dev/**"], rules = { "no-console" = "off", "no-await-in-loop" = "off" } },
 ]
+
+[tool.frappe-nix.metadata]
+package-manager = "" # app-owned: pnpm is pinned in devEngines.packageManager, which yarn 1 accepts beside the derived yarn.lock
