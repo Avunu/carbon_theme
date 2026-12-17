@@ -1,0 +1,42 @@
+# pnpm 12 runs a dependency's install script only when it is allowed here, and
+# every script an install reports must be answered. The @carbon and @ibm entries
+# run ibmtelemetry, which reports usage only in CI and containers and is not
+# needed to build. @parcel/watcher's script builds from source only when
+# npm_config_build_from_source is set. esbuild's postinstall only swaps its
+# JavaScript launcher for the native binary that its optional dependency already
+# installed, and the launcher runs without it.
+# Pins stylelint-scss's two @csstools dependencies at 4.0.3. Yarn resolved them
+# to 4.0.0 for stylelint-scss (its ^4.0.0 range), so these overrides move them.
+# They match only stylelint-scss 7.5.0: a stylelint-scss bump drops them, and
+# the pins then need a look.
+overrides:
+  stylelint-scss@7.5.0>@csstools/css-parser-algorithms: 4.0.3
+  stylelint-scss@7.5.0>@csstools/css-tokenizer: 4.0.3
+
+allowBuilds:
+  "@carbon/ai-chat-components": false
+  "@carbon/charts": false
+  "@carbon/colors": false
+  "@carbon/feature-flags": false
+  "@carbon/grid": false
+  "@carbon/icon-helpers": false
+  "@carbon/icons": false
+  "@carbon/layout": false
+  "@carbon/motion": false
+  "@carbon/styles": false
+  "@carbon/themes": false
+  "@carbon/type": false
+  "@carbon/utilities": false
+  "@carbon/utils-position": false
+  "@carbon/web-components": false
+  "@ibm/plex": false
+  "@ibm/plex-mono": false
+  "@ibm/plex-sans": false
+  "@ibm/plex-sans-arabic": false
+  "@ibm/plex-sans-devanagari": false
+  "@ibm/plex-sans-hebrew": false
+  "@ibm/plex-sans-thai": false
+  "@ibm/plex-sans-thai-looped": false
+  "@ibm/plex-serif": false
+  "@parcel/watcher": false
+  esbuild: false
