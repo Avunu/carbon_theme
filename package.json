@@ -47,7 +47,7 @@
 		"@carbon/charts": "1.27.28",
 		"@carbon/styles": "1.122.0",
 		"@tanstack/table-core": "9.3.1",
-		"@tanstack/virtual-core": "3.22.1"
+		"@tanstack/virtual-core": "3.22.2"
 	},
 	"devDependencies": {
 		"@carbon/colors": "^11.62.0",
