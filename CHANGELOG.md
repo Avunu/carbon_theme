@@ -1,5 +1,21 @@
 # Changelog
 
+## [16.5.2](https://github.com/Avunu/carbon_theme/compare/v16.5.1...v16.5.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** bump @tanstack/table-core ([0788b30](https://github.com/Avunu/carbon_theme/commit/0788b30cfa20baf789798376def3a782586edb12))
+* **deps:** bump @tanstack/table-core ([1a9d7e2](https://github.com/Avunu/carbon_theme/commit/1a9d7e26ec5fdce979b1f13d62d852bd547258ab))
+* **deps:** bump @tanstack/table-core from 9.3.1 to 9.3.3 in the production group ([#239](https://github.com/Avunu/carbon_theme/issues/239)) ([1a9d7e2](https://github.com/Avunu/carbon_theme/commit/1a9d7e26ec5fdce979b1f13d62d852bd547258ab))
+* **deps:** bump @tanstack/table-core from 9.3.3 to 9.3.5 in the production group ([#240](https://github.com/Avunu/carbon_theme/issues/240)) ([0788b30](https://github.com/Avunu/carbon_theme/commit/0788b30cfa20baf789798376def3a782586edb12))
+* **deps:** bump @tanstack/virtual-core ([59a7739](https://github.com/Avunu/carbon_theme/commit/59a7739a05649bb776a8bc9e40a9d031c0493eba))
+* **deps:** bump @tanstack/virtual-core from 3.22.1 to 3.22.2 in the production group ([#236](https://github.com/Avunu/carbon_theme/issues/236)) ([59a7739](https://github.com/Avunu/carbon_theme/commit/59a7739a05649bb776a8bc9e40a9d031c0493eba))
+* **deps:** bump actions/setup-node ([5592bd1](https://github.com/Avunu/carbon_theme/commit/5592bd1b8412fcdab760734cda1a28d1e1084c3b))
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 in the actions group ([#210](https://github.com/Avunu/carbon_theme/issues/210)) ([5592bd1](https://github.com/Avunu/carbon_theme/commit/5592bd1b8412fcdab760734cda1a28d1e1084c3b))
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 ([#209](https://github.com/Avunu/carbon_theme/issues/209)) ([2247aa1](https://github.com/Avunu/carbon_theme/commit/2247aa14b469acf57aafa549699e8f3b5deb55c1))
+* **deps:** bump the production group across 1 directory with 4 updates ([#232](https://github.com/Avunu/carbon_theme/issues/232)) ([e890b37](https://github.com/Avunu/carbon_theme/commit/e890b3708bf77d25ec6af26c24d25421cdab6a5e))
+
 ## [16.5.1](https://github.com/Avunu/carbon_theme/compare/v16.5.0...v16.5.1) (2026-12-07)
 
 
