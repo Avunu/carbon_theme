@@ -199,8 +199,8 @@ importers:
         specifier: 1.122.0
         version: 1.122.0(sass@1.108.2)
       '@tanstack/table-core':
-        specifier: 9.3.5
-        version: 9.3.5
+        specifier: 9.3.7
+        version: 9.3.7
       '@tanstack/virtual-core':
         specifier: 3.22.2
         version: 3.22.2
@@ -1062,8 +1062,8 @@ packages:
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
-  '@tanstack/table-core@9.3.5':
-    resolution: {integrity: sha512-1kKbQud+C0dmai7M9UCUtEYoF/ivDNSSw6USWClWA2VwMbUOUSU9OZT8OPuO8nUNQhiNaBzpkDAbFWrW4mRQ7g==}
+  '@tanstack/table-core@9.3.7':
+    resolution: {integrity: sha512-0D9ii8HNe+Age0UbklhwG3AJfim+vXwuwljfa+UNfuNHG0nKFeVCahryRTKkLgBp5K5/gbhLkgz2nOE6uD1TEA==}
     engines: {node: '>=20'}
 
   '@tanstack/virtual-core@3.22.2':
@@ -2766,7 +2766,7 @@ snapshots:
 
   '@tanstack/store@0.11.3': {}
 
-  '@tanstack/table-core@9.3.5':
+  '@tanstack/table-core@9.3.7':
     dependencies:
       '@tanstack/store': 0.11.3
 
