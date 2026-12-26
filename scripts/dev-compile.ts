@@ -2,8 +2,8 @@
 /**
  * Standalone bundle compiler for development outside a bench.
  *
- * Replicates frappe's sass setup (legacy render API, includePaths = every
- * app root + every app's node_modules, `~` importer) so bundles can be
+ * Replicates frappe's sass setup (esbuild/sass_compiler.js: loadPaths = every
+ * app's node_modules + every app root, `~` importer) so bundles can be
  * smoke-tested against a frappe checkout without `bench build`.
  *
  *   node scripts/dev-compile.ts [bundle ...]        # default: all bundles
@@ -13,43 +13,26 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 
 // ---------------------------------------------------------------------------
 // sass, as this script uses it. The package ships its own declarations, but
 // they are unreachable from here: `createRequire` loads it as CommonJS and
-// `NodeRequire` answers `any`, so without naming the surface nothing below —
-// the option shape frappe's pipeline dictates, the importer's argument, the
-// Buffer that comes back — would be checked at all. Only the legacy render API
-// is described, because that is the one frappe uses and the one we mirror.
+// `NodeRequire` answers `any`, so without naming the surface nothing below
+// would be checked at all.
 // ---------------------------------------------------------------------------
 
-/** What a sync legacy importer answers with: the path to load instead. */
-interface LegacyImporterResult {
-	file: string;
-}
-
 /** The options that are the same for every bundle. */
-interface LegacySharedOptions {
-	includePaths: string[];
+interface SassOptions {
+	loadPaths: string[];
+	importers: { findFileUrl: (url: string) => URL | null }[];
 	quietDeps: boolean;
-	importer: (url: string) => LegacyImporterResult;
-}
-
-/** One bundle's compile: the shared options plus where it reads and writes. */
-interface LegacyRenderOptions extends LegacySharedOptions {
-	file: string;
-	outFile: string;
-}
-
-/** `css` is a Buffer, which is why it can be written and measured directly. */
-interface LegacyRenderResult {
-	css: Buffer;
+	silenceDeprecations: string[];
 }
 
 interface SassModule {
-	renderSync(options: LegacyRenderOptions): LegacyRenderResult;
+	compile(file: string, options: SassOptions): { css: string };
 }
 
 const require = createRequire(import.meta.url);
@@ -74,20 +57,37 @@ const bundles = fs
 
 fs.mkdirSync(outDir, { recursive: true });
 
-// mirror of frappe/esbuild/sass_options.js
-const sassOptions: LegacySharedOptions = {
-	includePaths: [
-		path.join(frappeRoot, "node_modules"),
-		path.join(appRoot, "node_modules"),
-		frappeRoot,
-		appRoot,
+// mirror of frappe/esbuild/sass_compiler.js
+const nodeModules = [path.join(frappeRoot, "node_modules"), path.join(appRoot, "node_modules")];
+
+/** Whether sass would find a stylesheet at this extension-less path. */
+function sassTargetExists(base: string): boolean {
+	const stat = fs.statSync(base, { throwIfNoEntry: false });
+	if (stat?.isFile()) return true;
+	const dir = path.dirname(base);
+	const name = path.basename(base);
+	const files = ["", "_"].flatMap((prefix) =>
+		[".scss", ".sass", ".css"].map((ext) => path.join(dir, prefix + name + ext)),
+	);
+	if (stat?.isDirectory()) {
+		files.push(...["_index.scss", "_index.sass", "index.scss", "index.sass"].map((f) => path.join(base, f)));
+	}
+	return files.some((f) => fs.existsSync(f));
+}
+
+const sassOptions: SassOptions = {
+	loadPaths: [...nodeModules, frappeRoot, appRoot],
+	importers: [
+		{
+			findFileUrl(url) {
+				if (!url.startsWith("~")) return null;
+				const found = nodeModules.map((dir) => path.join(dir, url.slice(1))).find(sassTargetExists);
+				return found ? pathToFileURL(found) : null;
+			},
+		},
 	],
 	quietDeps: true,
-	importer: function (url) {
-		if (url.startsWith("~")) url = url.slice(1);
-		if (url.endsWith(".css")) url = url.slice(0, -4);
-		return { file: url };
-	},
+	silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"],
 };
 
 /** Anything with readable properties — what `catch` binds before narrowing. */
@@ -96,16 +96,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * The text the failure line reports. sass's legacy renderer throws a
- * `LegacyException`, whose `formatted` is the message with the offending source
- * lines under it; anything else that escapes a compile carries only `message`.
- * `catch` binds `unknown`, so both reads are proven here rather than assumed.
+ * The text the failure line reports: a sass exception's `message` is the error
+ * with the offending source lines under it. `catch` binds `unknown`, so the
+ * read is proven here rather than assumed.
  */
 function sassErrorText(error: unknown): string {
-	const source: Record<string, unknown> = isRecord(error) ? error : {};
-	const formatted = source["formatted"];
-	const message = source["message"];
-	return `${formatted || message}`;
+	return String(isRecord(error) ? error["message"] : error);
 }
 
 let failed = false;
@@ -114,9 +110,9 @@ for (const bundle of bundles) {
 	const outFile = path.join(outDir, bundle.replace(".scss", ".css"));
 	const started = Date.now();
 	try {
-		const result = sass.renderSync({ ...sassOptions, file, outFile });
+		const result = sass.compile(file, sassOptions);
 		fs.writeFileSync(outFile, result.css);
-		const kb = (result.css.length / 1024).toFixed(0);
+		const kb = (Buffer.byteLength(result.css) / 1024).toFixed(0);
 		console.log(`✓ ${bundle} → ${path.relative(appRoot, outFile)} (${kb} KB, ${Date.now() - started}ms)`);
 	} catch (e) {
 		failed = true;
