@@ -3,7 +3,7 @@ title: Develop Carbon Theme
 description: The dev shell, the checks and browser test suites, the drift audits, CI and the release flow of Carbon Theme for Frappe.
 nav_title: Development
 order: 9
-updated: 2026-11-17
+updated: 2026-12-26
 ---
 
 This page is for people changing the app. [How it works](architecture.md) explains how the theme is put together. The shared tooling, managed files and release flow of Avunu's Frappe apps are described in the [app standards documentation](https://docs.avunu.net/frappe-nix/docs/app-standards/); this page covers what is specific to this repository.
@@ -82,7 +82,7 @@ The `assistant` suite (`CF_SITE_URL=http://127.0.0.1:8889 pnpm test:shell assist
 
 ## CI
 
-The workflows are frappe-nix's shared ones ([CI](https://docs.avunu.net/frappe-nix/docs/app-standards/ci/)), called from small files `frappe-init --sync` renders and owns; each gate is a command, so `frappe-nix gate <gate>` runs locally exactly what GitHub runs. On every pull request and push to `develop`:
+The workflows are frappe-nix's shared ones ([CI](https://docs.avunu.net/frappe-nix/docs/app-standards/ci/)), called from small files `frappe-init --sync` renders and owns; each gate is a command, so `frappe-nix gate <gate>` runs locally exactly what GitHub runs. On every pull request and push to `develop` or `version-16-hotfix`:
 
 - `ci / pr-policy`: the base branch, the title and every commit (conventional, no major bump);
 - `ci / lint`: `frappe-nix sync --check`, prek over the whole tree, semgrep with frappe's rules, and the ratchets;
@@ -98,14 +98,20 @@ Dependencies are on autopilot: dependabot covers npm, `tools/uv.lock`, the pre-c
 
 Bump the exact-pinned `@carbon/*` versions, then `pnpm install && pnpm codegen && pnpm audit:drift && pnpm compile`, review the diff, and do a visual pass in both themes.
 
+## Branches
+
+`develop` follows Frappe's `develop` (17) and makes no releases. `version-16-hotfix` is the Frappe 16 line, and a merged pull request on either branch is [carried to the other](https://docs.avunu.net/frappe-nix/docs/app-standards/ports/).
+
+Send a change to `develop`, unless it only applies to Frappe 16. Fixes, features and documentation are carried over once they merge; dependency and CI changes are not. Add the `no-port` label before merging to keep a change on one branch.
+
 ## Releasing
 
 Releases are cut by [release-please](https://github.com/googleapis/release-please). Nobody edits the version by hand, and nobody pushes to `version-16`.
 
-1. Land conventional commits on `develop` (`fix:` → patch, `feat:` → minor; the other types are left out of the changelog). Pull requests are squash-merged, so the title is the commit subject and is linted as one.
-2. release-please keeps an open **release pull request** against `develop` with the next version and the accumulated changelog. Merging it _is_ the release: `release.yml` tags `v16.x.y`, cuts the GitHub release, and fast-forwards **`version-16`** — the production branch, what `bench get-app https://github.com/Avunu/carbon_theme --branch version-16` installs — to the release commit. `develop` carries `CHANGELOG.md` and the version; `version-16` is always exactly the latest release.
+1. Land conventional commits on `version-16-hotfix`, directly or carried over from `develop` (`fix:` → patch, `feat:` → minor; the other types are left out of the changelog). Pull requests are squash-merged, so the title is the commit subject and is linted as one.
+2. release-please keeps an open **release pull request** against `version-16-hotfix` with the next version and the accumulated changelog. Merging it _is_ the release: `release.yml` tags `v16.x.y`, cuts the GitHub release, and fast-forwards **`version-16`** — the production branch, what `bench get-app https://github.com/Avunu/carbon_theme --branch version-16` installs — to the release commit. `version-16-hotfix` carries `CHANGELOG.md` and the version; `version-16` is always exactly the latest release.
 3. There is no artifact to publish: a frappe app installs from git, and `bench build` compiles the assets on the target.
 
-**The major never moves on its own.** `carbon_theme@16.x.y` means "the theme for frappe v16" — the major is the frappe major, the way erpnext, hrms and frappe-types are versioned — so a `feat!:` subject or a `BREAKING CHANGE:` footer proposing 17.0.0 is a bug, not a release. The commit-msg hook and `ci / pr-policy` refuse both; `release.yml` runs CI on the release pull request, where `ci / typecheck`'s `pnpm check:major` checks the version release-please actually proposes, and refuses to move `version-16` to a tag outside `v16.`; `pnpm check:major` runs on every push and also cross-checks `frappe.major` in `package.json` against the flake's frappe pin. Breaking changes ship as `feat:` on the line they belong to. Moving to frappe v17 is a new `version-17` branch: point the flake input at `version-17`, set `frappe.major`/`frappe.branch`, and land a `Release-As: 17.0.0` commit. `scripts/check-frappe-major.ts` has the full rationale and the recovery for a stray `!` (an empty commit with a `Release-As:` footer).
+**The major never moves on its own.** `carbon_theme@16.x.y` means "the theme for frappe v16" — the major is the frappe major, the way erpnext, hrms and frappe-types are versioned — so a `feat!:` subject or a `BREAKING CHANGE:` footer proposing 17.0.0 is a bug, not a release. The commit-msg hook and `ci / pr-policy` refuse both; `release.yml` runs CI on the release pull request, where `ci / typecheck`'s `pnpm check:major` checks the version release-please actually proposes, and refuses to move `version-16` to a tag outside `v16.`; `pnpm check:major` runs on every push and also cross-checks `frappe.major` in `package.json` against the flake's frappe pin. Breaking changes ship as `feat:` on the line they belong to. When Frappe cuts `version-17`, `version-17-hotfix` starts from `develop` with its flake input on `version-17`, and a `Release-As: 17.0.0` commit makes the first release. `scripts/check-frappe-major.ts` has the full rationale and the recovery for a stray `!` (an empty commit with a `Release-As:` footer).
 
-Repository settings this relies on are what `frappe-nix repo doctor` checks ([GitHub settings](https://docs.avunu.net/frappe-nix/docs/app-standards/github/)): "Allow auto-merge" and "Allow GitHub Actions to create and approve pull requests" ON; `develop` requiring `ci / pr-policy`, `ci / lint`, `ci / typecheck`, `ci / test` and `ci / marketplace`; `version-16` moved only by the release automation.
+Repository settings this relies on are what `frappe-nix repo doctor` checks ([GitHub settings](https://docs.avunu.net/frappe-nix/docs/app-standards/github/)): "Allow auto-merge" and "Allow GitHub Actions to create and approve pull requests" ON; `develop` and `version-16-hotfix` requiring `ci / pr-policy`, `ci / lint`, `ci / typecheck`, `ci / test` and `ci / marketplace`; `version-16` moved only by the release automation.

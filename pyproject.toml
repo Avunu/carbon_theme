@@ -15,7 +15,7 @@ requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<17.0.0"
+frappe = ">=17.0.0-dev,<18.0.0"
 
 # pilot refuses an app whose `build` script declares no SPA. The AI chat is built by
 # that script as a lazy entry with chunks, not an SPA page, so it declares the output
@@ -84,8 +84,10 @@ whitelist = ["frappe.*", "erpnext.*", "hrms.*", "flow.*"]
 # `frappe-init --sync`; `frappe-nix sync --check` reports drift.
 [tool.frappe-nix]
 schema = 1
-profile = "github:Avunu/frappe-standards-profile/main"
-frappe-major = 16
+profile = "github:Avunu/frappe-standards-profile/release"
+frappe-major = 17
+frappe-branch = "develop"
+maintenance-branches = ["version-16-hotfix"]
 # not runtime requirements (hooks.py declares none): the browser suites'
 # fixtures live in ERPNext's Projects and HRMS's Recruitment sidebars, so the
 # dev and CI benches carry both, erpnext first
@@ -112,14 +114,24 @@ nightly-suites = ["node scripts/test-tables.ts", "node scripts/test-shell.ts"]
 # pipeline resolves `~frappe-charts` and friends from frappe's own node_modules
 frappe-node-modules = true
 
+# The browser suites need a desk, not the setup wizard: ERPNext's test records make
+# a company, and the wizard's own steps then mark the site as set up.
+[tool.frappe-nix.tests]
+setup = ["module:erpnext.tests.bootstrap_test_data", "execute:frappe.utils.install.complete_setup_wizard"]
+
+# Merged pull requests are carried to the Frappe 16 line, which has the releases.
+[tool.frappe-nix.ports]
+enable = true
+to = ["version-16-hotfix"]
+breaking = false
+
 [tool.frappe-nix.releases]
+enable = false
 bootstrap-sha = "3c33bb4b9f57d49bf200a3dc1ec54138c55faa82"
 
-# Prebuilt assets: `assets.yml` builds the bundles on the release branch and publishes
-# them, so benches (and the marketplace's get-app check) install the commit without
-# building it. A bench that builds from source needs the memory this build uses.
+# Prebuilt assets are published from a release branch, and this line has no releases.
 [tool.frappe-nix.pilot-assets]
-enable = true
+enable = false
 
 [tool.frappe-nix.typescript]
 # the default, plus the standalone table demo (`pnpm dev:table`)

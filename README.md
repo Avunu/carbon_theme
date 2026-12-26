@@ -12,9 +12,8 @@ For license information, please see license.txt-->
 IBM Carbon Design System theme for the Frappe desk, website, login and email
 
 [![CI](https://github.com/Avunu/carbon_theme/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Avunu/carbon_theme/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Avunu/carbon_theme)](https://github.com/Avunu/carbon_theme/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](license.txt)
-[![Frappe v16](https://img.shields.io/badge/Frappe-v16-blue)](https://github.com/frappe/frappe/tree/version-16)
+[![Frappe v17](https://img.shields.io/badge/Frappe-v17-blue)](https://github.com/frappe/frappe/tree/develop)
 [![Documentation](https://img.shields.io/badge/docs-docs.avunu.net-blue)](https://docs.avunu.net/carbon-theme/)
 
 <picture>
@@ -50,9 +49,9 @@ Full documentation: [docs.avunu.net/carbon-theme/docs/](https://docs.avunu.net/c
 
 ## Compatibility
 
-| Frappe | Branch       |
-| ------ | ------------ |
-| v16    | `version-16` |
+| Frappe | Branch    |
+| ------ | --------- |
+| v17    | `develop` |
 
 <!-- frappe-nix:end compatibility -->
 
@@ -61,7 +60,7 @@ Full documentation: [docs.avunu.net/carbon-theme/docs/](https://docs.avunu.net/c
 ## Installation
 
 ```bash
-bench get-app https://github.com/Avunu/carbon_theme --branch version-16
+bench get-app https://github.com/Avunu/carbon_theme --branch develop
 bench --site <site> install-app carbon_theme
 ```
 

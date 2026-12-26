@@ -184,10 +184,10 @@ export const SELECTORS: readonly SelectorEntry[] = [
 	// the avatar frappe.avatar() renders into the account cell
 	["avatar-frame", "frappe/public/js/frappe/utils/common.js"],
 	["standard-image", "frappe/public/js/frappe/utils/common.js"],
-	// `frappe.utils.icon()` composes `es-icon` onto every sprite icon it draws,
-	// and the website bundle ships the same helper, so the website navbar
-	// recolours it onto the bar's text colour (web/_navbar.scss)
-	["es-icon", "frappe/public/js/frappe/utils/utils.js"],
+	// `frappe.utils.icon()` puts `icon` on every sprite icon it draws, and the
+	// website bundle ships the same helper, so the website navbar recolours it
+	// onto the bar's text colour (web/_navbar.scss)
+	['<svg class="icon ', "frappe/public/js/frappe/utils/utils.js"],
 	// the like heart in the list's meta header is written by the theme with
 	// `icon icon-sm`, which frappe's sprite stylesheet is what sizes
 	["icon-sm", "frappe/public/scss/common/icons.scss"],
@@ -268,67 +268,19 @@ export const PATCH_TARGETS: readonly PatchTarget[] = [
 	// surface silently reverts to stock frappe rendering (frappe-datatable,
 	// the Bootstrap 12-column grid, or div list rows).
 	[
-		"ReportView.setup_datatable (CarbonDataTable replaces frappe-datatable)",
+		"ReportView.setup_datatable constructs frappe.DataTable (tables/datatable/install.ts replaces the global)",
 		"frappe/public/js/frappe/views/reports/report_view.js",
-		/setup_datatable\s*\(/,
-	],
-	// The replacement RESTATES the original's body (tables/datatable/install.ts), so
-	// everything the original does after `new DataTable(...)` must still be what it
-	// repeats: the two hooks it ends on, and the members it calls on the view.
-	[
-		"ReportView.setup_datatable still ends on the two hooks the restated copy repeats",
-		"frappe/public/js/frappe/views/reports/report_view.js",
-		/setup_datatable\(values\)\s*\{[\s\S]{0,4000}?this\.setup_inline_filter_observer\(\);\s*this\.setup_link_side_panel\(\);\s*\}/,
+		/setup_datatable\(values\)\s*\{[\s\S]{0,200}?new frappe\.DataTable\(this\.\$datatable_wrapper\[0\]/,
 	],
 	[
-		"ReportView.setup_link_side_panel (the restated setup_datatable calls it)",
+		"Report View mounts its table in .datatable-wrapper (the constructor gives it lg rows)",
 		"frappe/public/js/frappe/views/reports/report_view.js",
-		/setup_link_side_panel\(\)\s*\{/,
-	],
-	[
-		"ReportView.setup_inline_filter_observer (the restated setup_datatable calls it)",
-		"frappe/public/js/frappe/views/reports/report_view.js",
-		/setup_inline_filter_observer\(\)\s*\{/,
+		/\$datatable_wrapper = \$\('<div class="datatable-wrapper">'\)/,
 	],
 	[
 		"frappe.ui.handle_link_cell_click (the link-preview click both report surfaces route through)",
 		"frappe/public/js/frappe/views/reports/link_side_panel.js",
 		/frappe\.ui\.handle_link_cell_click = function \(e, datatable\)/,
-	],
-	[
-		"ReportView.get_columns_for_picker (the Add Column dialog's source list)",
-		"frappe/public/js/frappe/views/reports/report_view.js",
-		/get_columns_for_picker\(\)\s*\{/,
-	],
-	[
-		"ReportView.is_column_added (the Add Column dialog's filter)",
-		"frappe/public/js/frappe/views/reports/report_view.js",
-		/is_column_added\(df\)\s*\{/,
-	],
-	[
-		"ReportView.add_column_to_datatable (what the Add Column dialog calls)",
-		"frappe/public/js/frappe/views/reports/report_view.js",
-		/add_column_to_datatable\(fieldname, doctype, col_index\)\s*\{/,
-	],
-	[
-		"ReportView.remove_column_from_datatable (the restated setup_datatable's onRemoveColumn)",
-		"frappe/public/js/frappe/views/reports/report_view.js",
-		/remove_column_from_datatable\(column\)\s*\{/,
-	],
-	[
-		"ReportView.switch_column (the restated setup_datatable's onSwitchColumn)",
-		"frappe/public/js/frappe/views/reports/report_view.js",
-		/switch_column\(col1, col2\)\s*\{/,
-	],
-	[
-		"ReportView.get_editing_object (the restated setup_datatable's getEditor)",
-		"frappe/public/js/frappe/views/reports/report_view.js",
-		/get_editing_object\(colIndex, rowIndex, value, parent\)\s*\{/,
-	],
-	[
-		"ListView.debounced_toggle_workflow_actions (inherited by ReportView; the selection event calls it)",
-		"frappe/public/js/frappe/list/list_view.js",
-		/debounced_toggle_workflow_actions\(\)\s*\{/,
 	],
 	[
 		"ControlTable.make (constructs the Grid we swap for CarbonGrid)",
@@ -708,7 +660,7 @@ export const PATCH_TARGETS: readonly PatchTarget[] = [
 	[
 		"Sidebar.close/open set sidebar_expanded BEFORE the event (the hamburger's aria state is read from it)",
 		"frappe/public/js/frappe/ui/sidebar/sidebar.js",
-		/close\(\)\s*\{\s*this\.sidebar_expanded = false;[\s\S]{0,200}?open\(\)\s*\{\s*this\.sidebar_expanded = true;/,
+		/close\(\)\s*\{\s*(?:if \(this\.editor\) return;\s*)?this\.sidebar_expanded = false;[\s\S]{0,200}?open\(\)\s*\{\s*this\.sidebar_expanded = true;/,
 	],
 	[
 		"sidebar-expand event (hamburger aria state)",
@@ -978,7 +930,7 @@ export const FLOW_PATCH_TARGETS: readonly PatchTarget[] = [
 	[
 		"the launcher keeps its state under flow_launcher and reopens when it was left open",
 		"frappe/public/js/flow_launcher.bundle.js",
-		/const STORE_KEY = "flow_launcher";[\s\S]*?if \(this\.state\.open\) this\.open\(/,
+		/const STORE_KEY = "flow_launcher";[\s\S]*?if \(this\.state\.open && !embedded_chat\(\)\) this\.open\(/,
 	],
 	[
 		"the launcher names its chat by path /s/<session> (seedSession reads it)",
@@ -1038,7 +990,7 @@ export const MIRRORED_LITERALS: readonly MirroredLiteral[] = [
 	// what the theme lowers to 1022 so the header does not cover its logo
 	["z-index: 1020", "frappe/public/scss/desk/sidebar.scss"],
 	["z-index: 1021", "frappe/public/scss/desk/sidebar.scss"],
-	["z-index: 1019", "frappe/public/scss/desk/main.scss"],
+	["z-index: 1019", "frappe/public/scss/common/base/_utilities.scss"],
 	["z-index: 1030", "frappe/public/scss/desk/dock.scss"],
 	// ...and the espresso menus it must stay under: they sit at 1060, above the shell's
 	// 1030 and Bootstrap's modals (1050), so a menu opened from a header cell paints

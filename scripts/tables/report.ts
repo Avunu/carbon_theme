@@ -637,7 +637,7 @@ try {
     const dt = l.datatable;
     const events = $._data(l.$datatable_wrapper[0], 'events');
     const wired = !!(events && events.click && events.click.some((h) => h.namespace === 'side-panel'));
-    const at = dt.standardColumnCount;
+    const at = dt.standardColumnCount + 1; // the ID column routes to the form instead
     const td = document.querySelector('tbody .dt-cell[data-col-index="' + at + '"]');
     const content = td.querySelector('.dt-cell__content') || td;
     const original = content.innerHTML;

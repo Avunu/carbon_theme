@@ -15,7 +15,7 @@ $dropdown-border-radius: 0;
 @import "./carbon/fonts";
 
 // -- frappe's desk styles, recompiled ---------------------------------------
-// Faithful mirror of frappe/public/scss/desk.bundle.scss (frappe v16.50). Because
+// Faithful mirror of frappe/public/scss/desk.bundle.scss (frappe 17). Because
 // this bundle SHADOWS frappe's compiled desk.bundle.css wholesale, it must pull
 // in everything frappe's does, or those styles vanish desk-wide. Inter is the
 // only intentional omission (replaced by the IBM Plex import above). Frappe
@@ -24,7 +24,6 @@ $dropdown-border-radius: 0;
 @import "~frappe-charts/dist/frappe-charts.min";
 @import "~plyr/dist/plyr";
 @import "frappe/public/scss/desk/index";
-@import "frappe/public/scss/desk/full_height_page";
 // Espresso's `.es-*` components (breadcrumbs, buttons, badges, menus, tooltips,
 // popovers, tabs, …). frappe v16.50 renders its page head, form toolbar, menus
 // and notification tabs with them, so without this import those parts have no

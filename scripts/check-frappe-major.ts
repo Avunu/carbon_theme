@@ -19,6 +19,9 @@
 //   flake.lock    inputs.frappe.original.ref == version-<frappe.major>
 //   flake.nix     frappeVersion = "version-<frappe.major>"
 //
+// On the unreleased line (frappe.branch = "develop") both refs are `develop` and the
+// version is not compared.
+//
 // A genuine frappe-major bump is a deliberate act on a new version-<N>
 // branch: move the flake input, set frappe.major/frappe.branch, land a
 // `Release-As: N.0.0` commit. This passes once the four agree.
@@ -47,15 +50,19 @@ const frappe = isRecord(pkg["frappe"]) ? pkg["frappe"] : {};
 const major = String(frappe["major"] ?? "");
 const branch = typeof frappe["branch"] === "string" ? frappe["branch"] : "";
 const problems: string[] = [];
+// `develop` follows frappe's own develop, the next major. It makes no releases, so its
+// version stays at the last one carried over until frappe cuts version-<major>.
+const unreleased = branch === "develop";
+const frappeRef = unreleased ? "develop" : `version-${major}`;
 
 if (!/^\d+$/.test(versionMajor)) problems.push(`version "${version}" has no numeric major`);
 if (!/^\d+$/.test(major)) problems.push(`frappe.major "${major}" is missing or not numeric`);
-if (!problems.length && versionMajor !== major) {
+if (!problems.length && !unreleased && versionMajor !== major) {
 	problems.push(
 		`version ${version} claims to be the frappe v${versionMajor} theme, but frappe.major says v${major}`,
 	);
 }
-if (branch && branch !== `version-${major}`) {
+if (branch && branch !== frappeRef) {
 	problems.push(`frappe.branch "${branch}" does not match frappe.major "${major}"`);
 }
 
@@ -68,14 +75,14 @@ if (fs.existsSync(lockPath)) {
 	const node = isRecord(nodes["frappe"]) ? nodes["frappe"] : {};
 	const original = isRecord(node["original"]) ? node["original"] : {};
 	const ref = typeof original["ref"] === "string" ? original["ref"] : "";
-	if (ref !== `version-${major}`) {
+	if (ref !== frappeRef) {
 		problems.push(`flake.lock pins frappe at "${ref}", but frappe.major is "${major}"`);
 	}
 }
 const flakePath = path.join(ROOT, "flake.nix");
 if (fs.existsSync(flakePath)) {
 	const m = /frappeVersion\s*=\s*"([^"]+)"/.exec(fs.readFileSync(flakePath, "utf8"));
-	if (m && m[1] !== `version-${major}`) {
+	if (m && m[1] !== frappeRef) {
 		problems.push(`flake.nix says frappeVersion = "${m[1]}", but frappe.major is "${major}"`);
 	}
 }
@@ -91,4 +98,6 @@ if (problems.length) {
 	);
 	process.exit(1);
 }
-console.log(`ok: ${String(pkg["name"])}@${version} is the frappe v${major} theme`);
+console.log(
+	`ok: ${String(pkg["name"])}@${version} is the frappe v${major} theme${unreleased ? " (unreleased)" : ""}`,
+);
