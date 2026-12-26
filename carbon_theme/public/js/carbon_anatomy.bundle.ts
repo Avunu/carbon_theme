@@ -11,10 +11,7 @@
 //
 // `anatomy/datatable.js` used to live here, forcing 48px rows onto
 // frappe-datatable after construction. It is gone: carbon_tables.bundle.js now
-// REPLACES frappe-datatable outright, and its engine owns the row height. The
-// two patches could not coexist anyway — safePatch is idempotent per method, so
-// whichever ran first would have locked the other out of
-// `ReportView.prototype.setup_datatable`.
+// REPLACES frappe-datatable outright, and its engine owns the row height.
 //
 // The bundle entry is `.ts`, and that MOVES the assets.json key — the output
 // name is unchanged, the key is not. frappe's esbuild globs

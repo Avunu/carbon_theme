@@ -29,7 +29,7 @@
 import CarbonTable from "../engine/table.ts";
 import { MAX_WIDTH, estimateWidth } from "../widths.ts";
 import { tableOptionsFromFlags } from "../flags.ts";
-import { nearestRowSize } from "../engine/classes.ts";
+import { ROW_SIZES, nearestRowSize } from "../engine/classes.ts";
 import { datatableProfile, nextScopeClass } from "./classes.ts";
 import CellEditing from "./editing.ts";
 import CellNavigation from "./navigation.ts";
@@ -386,9 +386,8 @@ let INSTANCES = 0;
  * every construction, whether or not the wrapper already held a table. This
  * class's own `prepareDom` only APPENDS (it and `buildEngine` build the new
  * table alongside whatever is already in `container`), because the class was
- * written around callers that clean up first — report_view.js's patched
- * `setup_datatable` calls `$datatable_wrapper.empty()` before constructing
- * (./install.ts), and the doc comment on {@link CarbonDataTable.destroy} notes
+ * written around callers that clean up first — report_view.js's
+ * `setup_datatable` calls `$datatable_wrapper.empty()` before constructing, and the doc comment on {@link CarbonDataTable.destroy} notes
  * the same rebuild-into-the-same-wrapper pattern.
  *
  * ERPNext's bank reconciliation tool does neither: `DataTableManager.make_dt`
@@ -489,6 +488,9 @@ export default class CarbonDataTable {
 		this.wrapper = el;
 		this.container = el;
 		this.options = Object.assign(defaults(), options);
+		// Report View is a page of its own, not a table inside a form or a dialog, so its
+		// rows are Carbon's default (lg) and not the 35px it asks for.
+		if (el.classList.contains("datatable-wrapper")) this.options.cellHeight = ROW_SIZES.lg;
 		// `events` and `hooks` are merged, not replaced — a caller passing only
 		// `onCheckRow` must not wipe the other five no-ops.
 		this.events = Object.assign({}, defaults().events, options.events || {});
