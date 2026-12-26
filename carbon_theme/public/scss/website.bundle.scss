@@ -16,9 +16,10 @@ $dropdown-border-radius: 0;
 
 // frappe's website styles, recompiled (mirror of frappe/public/scss/website.bundle.scss:
 // `./website/index`, the Espresso `.es-*` components that web forms and portal
-// pages render with, and `common/utilities` last)
+// pages render with, their Bootstrap aliases, and `common/utilities` last)
 @import "frappe/public/scss/website/index";
 @import "frappe/public/scss/espresso_components";
+@import "frappe/public/scss/common/espresso_aliases";
 
 // Carbon layers
 @import "./carbon/themes";
