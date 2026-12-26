@@ -84,8 +84,9 @@ whitelist = ["frappe.*", "erpnext.*", "hrms.*", "flow.*"]
 # `frappe-init --sync`; `frappe-nix sync --check` reports drift.
 [tool.frappe-nix]
 schema = 1
-profile = "github:Avunu/frappe-standards-profile/main"
+profile = "github:Avunu/frappe-standards-profile/release"
 frappe-major = 16
+integration-branch = "version-16-hotfix"
 # not runtime requirements (hooks.py declares none): the browser suites'
 # fixtures live in ERPNext's Projects and HRMS's Recruitment sidebars, so the
 # dev and CI benches carry both, erpnext first
@@ -111,6 +112,16 @@ nightly-suites = ["node scripts/test-tables.ts", "node scripts/test-shell.ts"]
 # scripts/ci-typecheck.sh compiles the theme against frappe's sources, whose sass
 # pipeline resolves `~frappe-charts` and friends from frappe's own node_modules
 frappe-node-modules = true
+
+# The browser suites need a desk, not the setup wizard: ERPNext's test records make
+# a company, and the wizard's own steps then mark the site as set up.
+[tool.frappe-nix.tests]
+setup = ["module:erpnext.tests.bootstrap_test_data", "execute:frappe.utils.install.complete_setup_wizard"]
+
+# Merged pull requests are carried to develop, the Frappe 17 line.
+[tool.frappe-nix.ports]
+enable = true
+to = ["develop"]
 
 [tool.frappe-nix.releases]
 bootstrap-sha = "3c33bb4b9f57d49bf200a3dc1ec54138c55faa82"
