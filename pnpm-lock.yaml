@@ -191,13 +191,13 @@ importers:
     dependencies:
       '@carbon/ai-chat-components':
         specifier: 1.16.0
-        version: 1.16.0(@floating-ui/dom@1.8.0)(@types/react@19.3.3)(react@19.3.1)(sass@1.108.2)
+        version: 1.16.0(@floating-ui/dom@1.8.0)(@types/react@19.3.3)(react@19.3.1)(sass@2.3.0)
       '@carbon/charts':
         specifier: 1.27.28
         version: 1.27.28
       '@carbon/styles':
         specifier: 1.122.0
-        version: 1.122.0(sass@1.108.2)
+        version: 1.122.0(sass@2.3.0)
       '@tanstack/table-core':
         specifier: 9.3.5
         version: 9.3.5
@@ -234,7 +234,7 @@ importers:
         version: 11.72.0
       '@carbon/web-components':
         specifier: ^2.58.1
-        version: 2.64.0(sass@1.108.2)
+        version: 2.64.0(sass@2.3.0)
       '@ibm/plex-mono':
         specifier: 2.5.0
         version: 2.5.0
@@ -260,8 +260,8 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0
       sass:
-        specifier: 1.108.2
-        version: 1.108.2
+        specifier: 2.3.0
+        version: 2.3.0
       stylelint:
         specifier: ^18.2.0
         version: 18.2.0
@@ -1832,8 +1832,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  sass@1.108.2:
-    resolution: {integrity: sha512-kugK8djotnG9HQRPTOf36asKYlxg8rWWsNLYHOgWDIVOiZQqlRfKBgF4XXM6kfw146kIDMvm57B4GIkvDSyTzA==}
+  sass@2.3.0:
+    resolution: {integrity: sha512-IGnEzj6u5vQjN/ns19Dafwesz8MuO3t4wXB4GkGKSP033LvGbO6k4ttG+0NUZnLsQCsvd6/S4+1pWL8sZguTtA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -1944,13 +1944,13 @@ packages:
 
 snapshots:
 
-  '@carbon/ai-chat-components@1.16.0(@floating-ui/dom@1.8.0)(@types/react@19.3.3)(react@19.3.1)(sass@1.108.2)':
+  '@carbon/ai-chat-components@1.16.0(@floating-ui/dom@1.8.0)(@types/react@19.3.3)(react@19.3.1)(sass@2.3.0)':
     dependencies:
       '@carbon/icon-helpers': 10.86.0
       '@carbon/icons': 11.93.0
-      '@carbon/styles': 1.122.0(sass@1.108.2)
+      '@carbon/styles': 1.122.0(sass@2.3.0)
       '@carbon/utilities': 0.30.0
-      '@carbon/web-components': 2.64.0(sass@1.108.2)
+      '@carbon/web-components': 2.64.0(sass@2.3.0)
       '@codemirror/autocomplete': 6.20.3
       '@codemirror/commands': 6.11.1
       '@codemirror/lang-angular': 0.1.4
@@ -2070,7 +2070,7 @@ snapshots:
     dependencies:
       '@ibm/telemetry-js': 1.12.0
 
-  '@carbon/styles@1.122.0(sass@1.108.2)':
+  '@carbon/styles@1.122.0(sass@2.3.0)':
     dependencies:
       '@carbon/colors': 11.64.0
       '@carbon/feature-flags': 1.12.0
@@ -2090,7 +2090,7 @@ snapshots:
       '@ibm/plex-serif': 2.0.0
       '@ibm/telemetry-js': 1.12.0
     optionalDependencies:
-      sass: 1.108.2
+      sass: 2.3.0
 
   '@carbon/themes@11.87.0':
     dependencies:
@@ -2136,11 +2136,11 @@ snapshots:
     dependencies:
       '@ibm/telemetry-js': 1.12.0
 
-  '@carbon/web-components@2.64.0(sass@1.108.2)':
+  '@carbon/web-components@2.64.0(sass@2.3.0)':
     dependencies:
       '@carbon/icon-helpers': 10.47.0
       '@carbon/icons': 11.93.0
-      '@carbon/styles': 1.122.0(sass@1.108.2)
+      '@carbon/styles': 1.122.0(sass@2.3.0)
       '@carbon/utilities': 0.26.0
       '@floating-ui/dom': 1.8.0
       '@ibm/telemetry-js': 1.12.0
@@ -3615,7 +3615,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sass@1.108.2:
+  sass@2.3.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.1.9
