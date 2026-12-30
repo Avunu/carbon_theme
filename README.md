@@ -108,7 +108,7 @@ The theme works without configuration. Two things can be set:
 
 - Documentation: [docs.avunu.net/carbon-theme/](https://docs.avunu.net/carbon-theme/)
 - Bug reports and questions: [GitHub issues](https://github.com/Avunu/carbon_theme/issues)
-- E-mail: <mail@avu.nu>
+- E-mail: <mail@avunu.net>
 
 <!-- frappe-nix:end support -->
 
