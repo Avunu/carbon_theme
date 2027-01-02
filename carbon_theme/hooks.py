@@ -5,7 +5,7 @@ app_name = "carbon_theme"
 app_title = "Carbon Theme for Frappe"
 app_publisher = "Avunu LLC"
 app_description = "IBM Carbon Design System theme for the Frappe desk, website, login and email"
-app_email = "mail@avu.nu"
+app_email = "mail@avunu.net"
 app_license = "MIT"
 
 # Frappe's About dialog takes the logo from here. not_listed keeps the app off the apps screen.
