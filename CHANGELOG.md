@@ -1,5 +1,19 @@
 # Changelog
 
+## [16.5.3](https://github.com/Avunu/carbon_theme/compare/v16.5.2...v16.5.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** bump @tanstack/table-core ([a0768a3](https://github.com/Avunu/carbon_theme/commit/a0768a36509abf9214385391cb41ded596fd766f))
+* **deps:** bump @tanstack/table-core from 9.3.7 to 9.3.8 in the production group ([#258](https://github.com/Avunu/carbon_theme/issues/258)) ([a0768a3](https://github.com/Avunu/carbon_theme/commit/a0768a36509abf9214385391cb41ded596fd766f))
+* **deps:** bump @tanstack/virtual-core ([1c19c32](https://github.com/Avunu/carbon_theme/commit/1c19c32fceb64172721c2b5a3017708b0f407208))
+* **deps:** bump @tanstack/virtual-core from 3.22.2 to 3.22.3 in the production group ([#271](https://github.com/Avunu/carbon_theme/issues/271)) ([1c19c32](https://github.com/Avunu/carbon_theme/commit/1c19c32fceb64172721c2b5a3017708b0f407208))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([505ced0](https://github.com/Avunu/carbon_theme/commit/505ced06964a49e5ab2f4acb8c1a73b122872bb8))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([48e8bae](https://github.com/Avunu/carbon_theme/commit/48e8bae78d2c2efc9a4c74c70c2044faa249dcbd))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.4.2 to 0.7.0 in the actions group ([#245](https://github.com/Avunu/carbon_theme/issues/245)) ([48e8bae](https://github.com/Avunu/carbon_theme/commit/48e8bae78d2c2efc9a4c74c70c2044faa249dcbd))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml from 0.7.0 to 0.8.0 in the actions group ([#270](https://github.com/Avunu/carbon_theme/issues/270)) ([505ced0](https://github.com/Avunu/carbon_theme/commit/505ced06964a49e5ab2f4acb8c1a73b122872bb8))
+
 ## [16.5.2](https://github.com/Avunu/carbon_theme/compare/v16.5.1...v16.5.2) (2026-12-26)
 
 
